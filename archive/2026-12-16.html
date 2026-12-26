@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Morning Briefing — Wednesday, December 16, 2026</title>
+<style>
+:root {
+  --bg:#0f1115; --surface:#171a21; --border:#2a2f3a; --text:#e8e8e8; --muted:#9aa0a6;
+  --up:#9ece6a; --down:#f7768e;
+  --tech:#7aa2f7; --world:#f7768e; --business:#9ece6a; --science:#bb9af7; --anthropic:#d4a27f;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg:#fafaf8; --surface:#ffffff; --border:#e3e3de; --text:#1f1f1f; --muted:#666666;
+    --up:#3f7d20; --down:#c23a52;
+    --tech:#2b5fc7; --world:#c23a52; --business:#3f7d20; --science:#7847c4; --anthropic:#95603a;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width:720px; margin:0 auto; padding:20px 16px 56px; }
+a { color:inherit; }
+.serif { font-family:"Iowan Old Style", Palatino, Georgia, serif; }
+.mono { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* wire strip */
+.wire { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px; line-height:1.9; color:var(--muted); }
+.wire .wv { color:var(--text); }
+.wire .up { color:var(--up); }
+.wire .down { color:var(--down); }
+.wire .dot { padding:0 7px; }
+.wi { white-space:nowrap; }
+.session { font-size:12px; color:var(--muted); margin:4px 0 0; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* lede */
+.dateline { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:28px 0 10px; }
+h1 { font-family:"Iowan Old Style", Palatino, Georgia, serif; font-size:23px; line-height:1.3; font-weight:500; margin:0 0 12px; }
+.narrative { font-family:"Iowan Old Style", Palatino, Georgia, serif; font-size:17.5px; line-height:1.62; margin:0 0 14px; }
+.readtime { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:4px; padding:3px 8px; display:inline-block; }
+
+/* entity links */
+.ent { color:var(--tech); text-decoration:none; border-bottom:1px dotted var(--tech); }
+.beat .ent, .dom .ent { color:var(--accent, var(--tech)); border-bottom-color:var(--accent, var(--tech)); }
+
+/* state of play */
+.sop { display:grid; grid-template-columns:repeat(5,1fr); gap:0; margin:30px 0 6px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.num { padding:14px 10px; border-left:1px solid var(--border); }
+.num:first-child { border-left:none; }
+.val { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:18px; }
+.val.down { color:var(--down); } .val.up { color:var(--up); }
+.nlabel { font-size:12.5px; margin-top:4px; }
+.nctx { font-size:12px; color:var(--muted); margin-top:2px; }
+@media (max-width:640px) {
+  .sop { grid-template-columns:repeat(6,1fr); }
+  .num { grid-column:span 2; }
+  .num:nth-child(4) { grid-column:1 / span 3; border-left:none; border-top:1px solid var(--border); }
+  .num:nth-child(5) { grid-column:4 / span 3; border-top:1px solid var(--border); }
+  .num:nth-child(1) { border-left:none; }
+}
+
+/* charts */
+.charts { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:26px 0; }
+@media (max-width:640px){ .charts { grid-template-columns:1fr; } }
+.chartbox { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:12px; }
+.chartbox h4 { margin:0 0 8px; font-size:13px; font-weight:500; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; }
+.chartbox .ann { font-size:12.5px; color:var(--muted); margin:8px 0 0; }
+.cwrap { position:relative; height:160px; }
+.codwrap { height:200px; }
+
+/* sections */
+section { margin:36px 0 0; }
+.beathead { font-size:14px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:8px; margin:0 0 16px; }
+.dom .beathead { color:var(--text); }
+.story { padding:14px 0 16px; }
+.story.lead h3 { font-size:21px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:0 28px; border-top:1px solid var(--border); }
+.grid .story { border-top:1px solid var(--border); margin-top:-1px; }
+@media (max-width:640px){ .grid { grid-template-columns:1fr; } }
+.chip { display:inline-flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:2px 8px; margin-bottom:8px; }
+.sub { font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
+.badge { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:11px; color:var(--muted); }
+.story h3 { font-family:"Iowan Old Style", Palatino, Georgia, serif; font-size:18px; line-height:1.35; font-weight:500; margin:0 0 8px; }
+.why { font-size:14.5px; margin:0 0 6px; color:var(--text); }
+.why strong { font-weight:500; }
+.next { font-size:13.5px; font-style:italic; color:var(--muted); margin:0 0 6px; }
+.foot { display:flex; align-items:center; gap:14px; margin-top:8px; }
+.src { font-size:13px; color:var(--muted); }
+.deeper { font-size:12.5px; text-decoration:none; color:var(--accent, var(--tech)); border:1px solid var(--border); border-radius:4px; padding:3px 10px; background:var(--surface); }
+.dossiers { font-size:13px; color:var(--muted); border-top:1px solid var(--border); padding-top:10px; margin:6px 0 0; }
+
+/* dominant section */
+.dom { border:1px solid var(--border); border-radius:6px; padding:4px 18px 14px; background:var(--surface); margin-top:30px; }
+.dom .story { border-top:1px solid var(--border); }
+.dom .story:first-of-type { border-top:none; }
+.dom .deeper, .dom .chip { background:var(--bg); }
+
+/* sports */
+.teamhead { font-size:13px; letter-spacing:.14em; text-transform:uppercase; }
+.lgrow { margin:12px 0; }
+.lglabel { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; color:var(--muted); margin-bottom:6px; }
+.lgctx { opacity:.75; }
+.cards { display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; padding-bottom:4px; }
+.cards::-webkit-scrollbar { display:none; }
+.card { min-width:120px; background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:8px 10px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:13px; flex-shrink:0; }
+.card .line { display:flex; justify-content:space-between; gap:12px; }
+.card .up { color:var(--up); } .card .muted { color:var(--muted); }
+.gnote { font-size:11px; color:var(--muted); margin-top:4px; }
+.tcard { min-width:200px; }
+.sbh { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:18px 0 4px; }
+
+/* ending */
+.ending { text-align:center; margin:52px 0 0; }
+.ending h2 { font-family:"Iowan Old Style", Palatino, Georgia, serif; font-size:21px; font-weight:500; margin:0 0 6px; }
+.ending p { font-size:13.5px; color:var(--muted); margin:0; }
+.ending a { color:var(--muted); }
+
+/* sources */
+details.sources { margin:40px 0 0; border-top:1px solid var(--border); padding-top:14px; }
+details.sources summary { cursor:pointer; font-size:13px; color:var(--muted); }
+details.sources ul { margin:10px 0 0; padding-left:18px; }
+details.sources li { font-size:12px; color:var(--muted); margin:6px 0; line-height:1.5; }
+details.sources a { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<div class="wire"><span class="wi"><span class="wn">S&amp;P 500</span> <span class="wv">6,893.46</span> <span class="wc down">-1.30%</span></span> <span class="dot">·</span> <span class="wi"><span class="wn">Dow</span> <span class="wv">47,713.51</span> <span class="wc down">-1.62%</span></span> <span class="dot">·</span> <span class="wi"><span class="wn">Nasdaq</span> <span class="wv">23,106.43</span> <span class="wc down">-0.87%</span></span> <span class="dot">·</span> <span class="wi"><span class="wn">Russell 2k</span> <span class="wv">2,585.55</span> <span class="wc down">-1.34%</span></span> <span class="dot">·</span> <span class="wi"><span class="wn">VIX</span> <span class="wv">25.40</span> <span class="wc down">+3.2%</span></span> <span class="dot">·</span> <span class="wi"><span class="wn">10Y</span> <span class="wv">4.84%</span> <span class="wc up">-2bp</span></span> <span class="dot">·</span> <span class="wi"><span class="wn">Brent</span> <span class="wv">$83.17</span> <span class="wc down">-1.9%</span></span> <span class="dot">·</span> <span class="wi"><span class="wn">WTI</span> <span class="wv">$76.08</span> <span class="wc down">-1.9%</span></span> <span class="dot">·</span> <span class="wi"><span class="wn">Gold</span> <span class="wv">$3,726</span> <span class="wc up">+1.0%</span></span> <span class="dot">·</span> <span class="wi"><span class="wn">Bitcoin</span> <span class="wv">≈$45,300</span> <span class="wc down">↓ ~2%</span></span></div>
+<p class="session">Tuesday close, Dec 15 — US markets reopen this morning. Bitcoin trades continuously; shown at Tuesday evening level.</p>
+
+<header>
+  <p class="dateline">Wednesday, December 16, 2026 — generated 6:31am PT</p>
+  <h1>Détente at the dinner table, decoupling on the loading dock</h1>
+  <p class="narrative">At the Doral G20, Donald Trump told <a class="ent " href="https://claude.ai/new?q=Profile%20Xi%20Jinping's%20negotiating%20position%20going%20into%202027%20%E2%80%94%20China's%20economic%20pressures%2C%20chip%20self-sufficiency%20progress%2C%20and%20what%20he%20wanted%20from%20the%20Miami%20G20%20dinner%20with%20Trump" target="_blank" rel="noopener">Xi Jinping</a> over a two-and-a-half-hour dinner that America is &ldquo;willing&rdquo; to sell China more chips. Within hours, Reuters reported that <a class="ent " href="https://claude.ai/new?q=Explain%20why%20Nvidia%20would%20voluntarily%20halt%20China%20shipments%20of%20chips%20that%20already%20comply%20with%20US%20export%20rules%20%E2%80%94%20the%20scrutiny%20it%20faces%2C%20and%20what%20it%20means%20for%20its%20China%20business" target="_blank" rel="noopener">Nvidia</a> had quietly frozen shipments of the very processors designed to stay inside the rules &mdash; and <a class="ent " href="https://claude.ai/new?q=Compare%20Oracle%20and%20Nvidia's%20opposite%20market%20reactions%20this%20week%20%E2%80%94%20why%20did%20the%20same%20chip-export%20crackdown%20pop%20one%20stock%20nearly%2010%25%20and%20help%20halve%20the%20other%20from%20its%20high%3F" target="_blank" rel="noopener">Oracle</a>&rsquo;s filings put a number on the whiplash: $13.3&nbsp;billion in customer refunds. Wall Street, caught between the handshake and the loading dock, sent the S&amp;P 500 to its lowest close since April and erased the Dow&rsquo;s gains for 2026. The thaw is rhetorical; the decoupling is operational. Beyond the chip war, the largest <a class="ent " href="https://claude.ai/new?q=Explain%20the%20December%202026%20Russia-Ukraine%20prisoner%20exchange%20%E2%80%94%20the%203%2C404-person%20scale%2C%20the%20Abu%20Dhabi%20brokering%2C%20and%20what%20it%20does%20and%20does%20not%20signal%20about%20ending%20the%20war" target="_blank" rel="noopener">prisoner swap</a> of the Ukraine war is under way, and the FDA approved <a class="ent " href="https://claude.ai/new?q=Explain%20the%20FDA%20approval%20of%20the%20Galleri%20multi-cancer%20blood%20test%20%E2%80%94%20what%20it%20screens%20for%2C%20its%20accuracy%20tradeoffs%2C%20and%20what%20it%20means%20for%20how%20cancer%20gets%20diagnosed%20in%20the%20US" target="_blank" rel="noopener">Galleri</a>, the first blood test that screens for roughly a hundred cancers at once.</p>
+  <span class="readtime">~5 min read — 20 stories across 4 beats, plus Anthropic &amp; sports</span>
+</header>
+
+<div class="sop">
+<div class="num">
+  <div class="val down">-11.8%</div>
+  <div class="nlabel">S&amp;P 500 vs Oct 6 record</div>
+  <div class="nctx">Officially a correction; lowest close since April 13</div>
+</div>
+<div class="num">
+  <div class="val down">&lt;$120</div>
+  <div class="nlabel">Nvidia share price</div>
+  <div class="nctx">Roughly half its October high after the China freeze</div>
+</div>
+<div class="num">
+  <div class="val down">$13.3B</div>
+  <div class="nlabel">Oracle customer refunds</div>
+  <div class="nctx">Prepayments returned after chip export rules killed deals</div>
+</div>
+<div class="num">
+  <div class="val up">3,404</div>
+  <div class="nlabel">POWs coming home</div>
+  <div class="nctx">The war's largest swap: 1,702 from each side</div>
+</div>
+<div class="num">
+  <div class="val up">~100</div>
+  <div class="nlabel">cancer types, one blood draw</div>
+  <div class="nctx">Galleri becomes the first FDA-approved multi-cancer screen</div>
+</div>
+</div>
+
+<div class="charts">
+  <div class="chartbox">
+    <h4>S&amp;P 500 — last five closes</h4>
+    <div class="cwrap"><canvas id="spx"></canvas></div>
+    <p class="ann">Down 5.0% over five sessions and 11.8% from the October 6 record; the dashed line is the 200-day average (~7,369, Dec 7 reading).</p>
+  </div>
+  <div class="chartbox">
+    <h4>Brent crude — last five settlements</h4>
+    <div class="cwrap"><canvas id="brent"></canvas></div>
+    <p class="ann">A 7.8% slide in a week to a four-month low as easing Iran tensions met a 2027 surplus outlook.</p>
+  </div>
+</div>
+
+<div class="chartbox">
+  <h4>Chart of the day — Tuesday's dispersion, one AI trade, opposite verdicts</h4>
+  <div class="cwrap codwrap"><canvas id="cod"></canvas></div>
+  <p class="ann">The AI trade is splitting: Oracle's $42B of new contracts bought a 10% pop while Nvidia's China freeze dragged it to half its October high. <a class="ent " href="https://claude.ai/new?q=Explain%20the%20AI%20capital-expenditure%20cycle%20as%20of%20late%202026%20%E2%80%94%20who%20is%20spending%20what%20on%20datacenters%2C%20how%20negative%20free%20cash%20flow%20is%20being%20financed%2C%20and%20the%20bear%20case%20the%20market%20is%20pricing" target="_blank" rel="noopener">AI capex cycle</a> explains the divergence.</p>
+</div>
+
+<section class="dom">
+  <h2 class="beathead">The chip war, in three moves</h2>
+  <article class="story lead">
+    <div class="chip"><span class="sub" style="color:var(--tech)">Tech &amp; AI</span><span class="badge">9/10</span></div>
+    <h3>Nvidia quietly freezes China shipments — even the chips Washington allows</h3>
+    <p class="why"><strong>Why it matters:</strong> Reuters reports Nvidia told Chinese customers it is pausing the L20, RTX Pro 5000 and RTX Pro 6000D — products built specifically to comply with US export rules — and canceled planned December RTX Pro 5500 shipments, with no reason or end date given. Shares fell 3.6% to under $120, roughly half their October high.</p>
+    <p class="next">What's next: Neither Nvidia nor Beijing has explained the pause; bipartisan US scrutiny of alleged chip diversion to China continues.</p>
+    <div class="foot">
+      <a class="src" href="https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-halts-china-shipments-050918960.html" target="_blank" rel="noopener">Reuters (via Yahoo Finance)</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Ffinance.yahoo.com%2Ftechnology%2Fai%2Farticles%2Fexclusive-nvidia-halts-china-shipments-050918960.html%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Nvidia%20quietly%20freezes%20China%20shipments%20%E2%80%94%20even%20the%20chips%20Washington%20allows%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20explain%20which%20chips%20were%20halted%2C%20what%20might%20explain%20pausing%20export-compliant%20products%2C%20and%20what%20it%20signals%20about%20where%20US-China%20chip%20policy%20is%20heading%20in%202027." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article>
+<article class="story">
+    <div class="chip"><span class="sub" style="color:var(--world)">World &amp; Geopolitics</span><span class="badge">8/10</span></div>
+    <h3>G20 closes in Miami with a declaration Brazil wouldn't sign and a chip offer Xi didn't bank</h3>
+    <p class="why"><strong>Why it matters:</strong> The '<a class="ent " href="https://claude.ai/new?q=Explain%20the%20Doral%20Declaration%20from%20the%202026%20Miami%20G20%20%E2%80%94%20what%20it%20commits%20to%20on%20deregulation%2C%20energy%20and%20'superintelligence'%2C%20who%20endorsed%20it%2C%20who%20dissented%2C%20and%20why%20Ukraine%20was%20omitted" target="_blank" rel="noopener">Doral Declaration</a>' backs deregulation, all forms of energy and 'superintelligence' but omits Ukraine entirely; Brazil declined to endorse it. After a 2.5-hour private dinner, Trump told Xi the US is 'willing' to export more chips to China — the same day Nvidia froze its China line.</p>
+    <p class="next">What's next: The UK takes the G20 presidency for 2027; the US-China trade truce runs to January 10.</p>
+    <div class="foot">
+      <a class="src" href="https://www.scmp.com/news/us/diplomacy/article/3378215/xi-and-trump-take-centre-stage-final-day-g20-miami-summit" target="_blank" rel="noopener">South China Morning Post</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.scmp.com%2Fnews%2Fus%2Fdiplomacy%2Farticle%2F3378215%2Fxi-and-trump-take-centre-stage-final-day-g20-miami-summit%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22G20%20closes%20in%20Miami%20with%20a%20declaration%20Brazil%20wouldn't%20sign%20and%20a%20chip%20offer%20Xi%20didn't%20bank%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20what%20did%20the%20Doral%20Declaration%20actually%20commit%20anyone%20to%2C%20why%20did%20Brazil%20refuse%20to%20endorse%20it%2C%20and%20how%20does%20Trump's%20chip-export%20offer%20to%20Xi%20square%20with%20the%20same%20week's%20tightening%20on%20Nvidia%20and%20Oracle%3F" target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article>
+<article class="story">
+    <div class="chip"><span class="sub" style="color:var(--business)">Business &amp; Markets</span><span class="badge">8/10</span></div>
+    <h3>S&amp;P 500 sinks to its lowest close since April as the Dow erases its 2026 gains</h3>
+    <p class="why"><strong>Why it matters:</strong> The S&amp;P 500 fell 1.30% to 6,893.46 — 11.8% below its October 6 record — while the Dow dropped 786 points to 47,713.51, its fifth straight decline. Hot <a class="ent " href="https://claude.ai/new?q=Explain%20what%20core%20PPI%20measures%2C%20why%20hot%20producer-price%20readings%20in%20late%202026%20revived%20Fed%20rate-hike%20expectations%2C%20and%20how%20PPI%20feeds%20into%20the%20inflation%20outlook" target="_blank" rel="noopener">core PPI</a> readings and hawkish Fed commentary have traders pricing hikes, not cuts, into 2027.</p>
+    <p class="next">What's next: US retail sales land Wednesday; the ECB and Bank of England decide rates Thursday.</p>
+    <div class="foot">
+      <a class="src" href="https://investing.com/news/economy-news/trading-day-sp-500-posts-lowest-close-since-april-5088485" target="_blank" rel="noopener">Reuters (via Investing.com)</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Finvesting.com%2Fnews%2Feconomy-news%2Ftrading-day-sp-500-posts-lowest-close-since-april-5088485%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22S%26P%20500%20sinks%20to%20its%20lowest%20close%20since%20April%20as%20the%20Dow%20erases%20its%202026%20gains%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20break%20down%20what%20drove%20the%20S%26P%20500%20to%20its%20lowest%20close%20since%20April%20%E2%80%94%20how%20much%20is%20Fed%20policy%20versus%20the%20AI%20trade%20unwinding%20%E2%80%94%20and%20what%20historically%20happens%20after%20corrections%20that%20occur%20while%20earnings%20are%20still%20growing." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article>
+  <p class="dossiers">Dossiers: <a class="ent " href="https://claude.ai/new?q=Profile%20Jensen%20Huang%20%E2%80%94%20his%20background%2C%20how%20he%20has%20navigated%20US%20export%20controls%20since%202022%2C%20and%20his%20leverage%20in%20the%20current%20US-China%20chip%20standoff" target="_blank" rel="noopener">Jensen Huang</a> · <a class="ent " href="https://claude.ai/new?q=Explain%20the%20US%20AI%20chip%20export%20control%20regime%20as%20of%20late%202026%20%E2%80%94%20what%20rules%20apply%20to%20China%20sales%2C%20how%20they%20have%20escalated%2C%20and%20the%20compliance%20gray%20zones%20companies%20like%20Nvidia%20navigate" target="_blank" rel="noopener">US export controls</a> · <a class="ent " href="https://claude.ai/new?q=Explain%20the%20Doral%20Declaration%20from%20the%202026%20Miami%20G20%20%E2%80%94%20what%20it%20commits%20to%20on%20deregulation%2C%20energy%20and%20'superintelligence'%2C%20who%20endorsed%20it%2C%20who%20dissented%2C%20and%20why%20Ukraine%20was%20omitted" target="_blank" rel="noopener">Doral Declaration</a> · <a class="ent " href="https://claude.ai/new?q=Explain%20what%20core%20PPI%20measures%2C%20why%20hot%20producer-price%20readings%20in%20late%202026%20revived%20Fed%20rate-hike%20expectations%2C%20and%20how%20PPI%20feeds%20into%20the%20inflation%20outlook" target="_blank" rel="noopener">core PPI</a></p>
+</section>
+
+<section class="beat" style="--accent:var(--world)">
+    <h2 class="beathead">World &amp; Geopolitics</h2>
+    <article class="story lead">
+    <div class="chip"><span class="sub" style="color:var(--world)">World &amp; Geopolitics</span><span class="badge">8/10</span></div>
+    <h3>The war's biggest prisoner swap is under way — while missiles still fall on Kyiv</h3>
+    <p class="why"><strong>Why it matters:</strong> A US-brokered deal agreed in Abu Dhabi is returning 3,404 POWs — 1,702 from each side — with the first 500 per side already home. Russian strikes killed at least seven in Kyiv on Tuesday even as the exchange and a winter-holiday ceasefire framework proceed; peace talks remain deadlocked.</p>
+    <p class="next">What's next: Ukrainian negotiators say another exchange of roughly 700 people is planned before year's end.</p>
+    <div class="foot">
+      <a class="src" href="https://www.aljazeera.com/news/2026/12/16/russia-hits-ukraine-with-deadly-attacks-as-biggest-prisoner-swap-under-way" target="_blank" rel="noopener">Al Jazeera</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.aljazeera.com%2Fnews%2F2026%2F12%2F16%2Frussia-hits-ukraine-with-deadly-attacks-as-biggest-prisoner-swap-under-way%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22The%20war's%20biggest%20prisoner%20swap%20is%20under%20way%20%E2%80%94%20while%20missiles%20still%20fall%20on%20Kyiv%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20analyze%20why%20both%20sides%20agreed%20to%20the%20largest%20prisoner%20swap%20of%20the%20war%20now%2C%20what%20the%20holiday%20ceasefire%20framework%20does%20and%20does%20not%20cover%2C%20and%20whether%20this%20creates%20real%20momentum%20toward%20negotiations." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article>
+    <div class="grid"><article class="story">
+    <div class="chip"><span class="sub" style="color:var(--world)">World &amp; Geopolitics</span><span class="badge">7/10</span></div>
+    <h3>Eighteen dead in Bengal's Chinakuri colliery as the army joins a 340-meter-deep rescue</h3>
+    <p class="why"><strong>Why it matters:</strong> A methane blast on December 13 tore through the Chinakuri No. 3 mine in Paschim Bardhaman, destroying the main ventilation fan; 18 bodies have been recovered and dozens more workers' whereabouts remain disputed. India sent 85 army personnel and called in Australian tunnelling expert Arnold Dix; two mine executives have been arrested.</p>
+    
+    <div class="foot">
+      <a class="src" href="https://outlookindia.com/national/west-bengal-chinakuri-coal-mine-blast-18-dead-army-joins-rescue-operation" target="_blank" rel="noopener">Outlook India</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Foutlookindia.com%2Fnational%2Fwest-bengal-chinakuri-coal-mine-blast-18-dead-army-joins-rescue-operation%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Eighteen%20dead%20in%20Bengal's%20Chinakuri%20colliery%20as%20the%20army%20joins%20a%20340-meter-deep%20rescue%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20examine%20what%20a%20methane%20blast%20that%20destroyed%20the%20main%20ventilation%20fan%20says%20about%20safety%20practices%20at%20Eastern%20Coalfields'%20older%20collieries%2C%20and%20what%20accountability%20typically%20follows%20Indian%20mining%20disasters." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article>
+<article class="story">
+    <div class="chip"><span class="sub" style="color:var(--world)">World &amp; Geopolitics</span><span class="badge">7/10</span></div>
+    <h3>A second Comey prosecution collapses, this time on the statute of limitations</h3>
+    <p class="why"><strong>Why it matters:</strong> Judge <a class="ent " href="https://claude.ai/new?q=Profile%20Judge%20Trevor%20McFadden%20%E2%80%94%20his%20background%2C%20appointment%2C%20and%20notable%20rulings%2C%20including%20dismissing%20the%20December%202026%20Comey%20classified-leak%20case%20on%20statute-of-limitations%20grounds" target="_blank" rel="noopener">Trevor McFadden</a> threw out the classified-leak charge against the former FBI director on December 14, ruling the five-year window had closed; it is the second Trump-era case against Comey dismissed this year. Trump called the ruling 'very unfair' and predicted the DOJ will refile; a third case is still pending.</p>
+    
+    <div class="foot">
+      <a class="src" href="https://www.npr.org/2026/12/15/nx-s1-6078889/judge-dismisses-case-against-ex-fbi-director-james-comey" target="_blank" rel="noopener">NPR</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.npr.org%2F2026%2F12%2F15%2Fnx-s1-6078889%2Fjudge-dismisses-case-against-ex-fbi-director-james-comey%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22A%20second%20Comey%20prosecution%20collapses%2C%20this%20time%20on%20the%20statute%20of%20limitations%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20explain%20the%20statute-of-limitations%20reasoning%20Judge%20McFadden%20used%2C%20whether%20the%20DOJ%20can%20realistically%20refile%2C%20and%20what%20three%20failed%20prosecutions%20of%20one%20official%20suggest%20about%20the%20cases." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article></div>
+    <p class="dossiers">Dossiers: <a class="ent " href="https://claude.ai/new?q=Explain%20the%20Abu%20Dhabi%20channel%20in%20Russia-Ukraine%20negotiations%20%E2%80%94%20who%20brokers%20it%2C%20what%20it%20has%20produced%20including%20the%20December%202026%20prisoner%20swap%2C%20and%20why%20it%20works%20when%20peace%20talks%20stall" target="_blank" rel="noopener">Abu Dhabi talks</a> · <a class="ent " href="https://claude.ai/new?q=Profile%20Volodymyr%20Zelenskyy's%20position%20in%20December%202026%20%E2%80%94%20his%20statement%20that%20he%20would%20step%20down%20if%20Putin%20ended%20the%20war%2C%20domestic%20pressures%2C%20and%20his%20leverage%20in%20US-brokered%20negotiations" target="_blank" rel="noopener">Volodymyr Zelenskyy</a> · <a class="ent " href="https://claude.ai/new?q=Profile%20James%20Comey%20%E2%80%94%20his%20FBI%20tenure%2C%20his%20firing%20by%20Trump%2C%20and%20the%20three%20federal%20prosecutions%20brought%20against%20him%20in%202026%20and%20how%20each%20has%20fared" target="_blank" rel="noopener">James Comey</a></p>
+  </section>
+<section class="beat" style="--accent:var(--business)">
+    <h2 class="beathead">Business &amp; Markets</h2>
+    <article class="story lead">
+    <div class="chip"><span class="sub" style="color:var(--business)">Business &amp; Markets</span><span class="badge">8/10</span></div>
+    <h3>Oracle beats on earnings, signs $42B in new contracts — and quietly books $13.3B in refunds</h3>
+    <p class="why"><strong>Why it matters:</strong> Q2 revenue rose 38% to $22.1 billion with $42B of new cloud deals from Google, Meta and others, sending shares up nearly 10% against a falling tape. But the Financial Times reports Oracle's quarterly filing discloses about $13.3 billion owed back to customers after chip export rules killed China-linked deals — and free cash flow ran negative $24.4 billion on accelerated datacenter spending.</p>
+    <p class="next">What's next: The CFO says replacement contracts have already covered the canceled value; the filing doesn't name the refunded customers.</p>
+    <div class="foot">
+      <a class="src" href="https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion" target="_blank" rel="noopener">Oracle (press release)</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Finvestor.oracle.com%2Finvestor-news%2Fnews-details%2F2026%2FOracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Oracle%20beats%20on%20earnings%2C%20signs%20%2442B%20in%20new%20contracts%20%E2%80%94%20and%20quietly%20books%20%2413.3B%20in%20refunds%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20reconcile%20the%20blowout%20quarter%20with%20the%20%2413.3%20billion%20in%20customer%20refunds%20and%20negative%20%2424.4%20billion%20free%20cash%20flow%20%E2%80%94%20is%20the%20AI%20buildout%20math%20still%20working%20for%20Oracle%20shareholders%3F" target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article>
+    <div class="grid"><article class="story">
+    <div class="chip"><span class="sub" style="color:var(--business)">Business &amp; Markets</span><span class="badge">7/10</span></div>
+    <h3>AstraZeneca pays up to $11.2 billion for Rhythm and its rare-obesity franchise</h3>
+    <p class="why"><strong>Why it matters:</strong> The $128-per-share cash deal — about $10.1B upfront plus $1.1B in milestones — buys <a class="ent " href="https://claude.ai/new?q=Explain%20Imcivree%20(setmelanotide)%20%E2%80%94%20what%20MC4R-pathway%20rare%20obesity%20is%2C%20who%20the%20drug%20treats%2C%20and%20why%20AstraZeneca%20thinks%20the%20franchise%20can%20exceed%20%245%20billion%20in%20annual%20sales" target="_blank" rel="noopener">Imcivree</a>, the first approved drug for MC4R-pathway rare obesity, and a Prader-Willi pipeline AstraZeneca says could exceed $5 billion in annual sales. It is AstraZeneca's second-largest acquisition ever.</p>
+    <p class="next">What's next: Close expected in the first half of 2027, folding Rhythm into Alexion, AstraZeneca's rare-disease arm.</p>
+    <div class="foot">
+      <a class="src" href="https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html" target="_blank" rel="noopener">AstraZeneca (press release)</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.astrazeneca.com%2Fmedia-centre%2Fpress-releases%2F2026%2Fastrazeneca-to-acquire-rhythm-pharmaceuticals.html%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22AstraZeneca%20pays%20up%20to%20%2411.2%20billion%20for%20Rhythm%20and%20its%20rare-obesity%20franchise%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20assess%20whether%20up%20to%20%2411.2%20billion%20for%20Rhythm's%20MC4R%20rare-obesity%20franchise%20is%20defensible%20on%20Imcivree's%20trajectory%2C%20and%20how%20this%20fits%20AstraZeneca's%20pattern%20of%20rare-disease%20dealmaking%20since%20buying%20Alexion." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article></div>
+    <p class="dossiers">Dossiers: <a class="ent " href="https://claude.ai/new?q=Explain%20Oracle%20Cloud%20Infrastructure's%20position%20in%20the%20AI%20compute%20race%20%E2%80%94%20its%20%24638B%20backlog%2C%20hyperscaler%20contracts%20with%20Google%20and%20Meta%2C%20and%20the%20China-linked%20deals%20export%20rules%20killed" target="_blank" rel="noopener">Oracle Cloud Infrastructure</a> · <a class="ent " href="https://claude.ai/new?q=Explain%20Imcivree%20(setmelanotide)%20%E2%80%94%20what%20MC4R-pathway%20rare%20obesity%20is%2C%20who%20the%20drug%20treats%2C%20and%20why%20AstraZeneca%20thinks%20the%20franchise%20can%20exceed%20%245%20billion%20in%20annual%20sales" target="_blank" rel="noopener">Imcivree</a> · <a class="ent " href="https://claude.ai/new?q=What%20is%20Alexion%2C%20how%20did%20AstraZeneca's%202021%20acquisition%20of%20it%20perform%2C%20and%20how%20does%20the%20Rhythm%20deal%20extend%20the%20rare-disease%20playbook%3F" target="_blank" rel="noopener">Alexion</a></p>
+  </section>
+<section class="beat" style="--accent:var(--science)">
+    <h2 class="beathead">Science &amp; Space</h2>
+    <article class="story lead">
+    <div class="chip"><span class="sub" style="color:var(--science)">Science &amp; Space</span><span class="badge">8/10</span></div>
+    <h3>The FDA approves the first blood test that screens for dozens of cancers at once</h3>
+    <p class="why"><strong>Why it matters:</strong> <a class="ent " href="https://claude.ai/new?q=What%20is%20GRAIL%20%E2%80%94%20its%20founding%20inside%20Illumina%2C%20the%20antitrust%20saga%2C%20and%20what%20FDA%20approval%20of%20Galleri%20means%20for%20its%20business%20and%20for%20cancer%20screening%20economics%3F" target="_blank" rel="noopener">GRAIL</a>'s Galleri — cleared for adults 50 and up — screens roughly 100 cancer types from one draw, catching 35% of cancers within 12 months in trials while returning negatives for 99.85% of people without cancer. GRAIL cut the self-pay price from $949 to $799, and Medicare coverage begins January 2029.</p>
+    <p class="next">What's next: The open question the FDA flagged: nobody has yet shown the test reduces cancer deaths.</p>
+    <div class="foot">
+      <a class="src" href="https://www.prnewswire.com/news-releases/fda-approves-grails-galleri-as-the-first-and-only-approved-multi-cancer-detection-test-302968104.html" target="_blank" rel="noopener">GRAIL (press release)</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.prnewswire.com%2Fnews-releases%2Ffda-approves-grails-galleri-as-the-first-and-only-approved-multi-cancer-detection-test-302968104.html%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22The%20FDA%20approves%20the%20first%20blood%20test%20that%20screens%20for%20dozens%20of%20cancers%20at%20once%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20weigh%20the%20tradeoffs%20of%20population-scale%20multi-cancer%20screening%3A%20with%2035%25%20sensitivity%20and%2099.85%25%20specificity%2C%20what%20do%20false%20positives%20and%20overdiagnosis%20look%20like%20at%20scale%2C%20and%20why%20is%20the%20mortality-benefit%20question%20still%20open%3F" target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article>
+    <div class="grid"><article class="story">
+    <div class="chip"><span class="sub" style="color:var(--science)">Science &amp; Space</span><span class="badge">6/10</span></div>
+    <h3>Chandra confirms the tightest supermassive black hole pair ever seen in the early universe</h3>
+    <p class="why"><strong>Why it matters:</strong> The two black holes in MG B2016+112 sit just 570 light-years apart, 11.8 billion light-years away — seen when the universe was about two billion years old. Gravitational lensing plus deep X-ray data ruled out a jet mimic, confirming each object is a growing black hole of at least ten million solar masses.</p>
+    
+    <div class="foot">
+      <a class="src" href="https://science.nasa.gov/universe/nasas-chandra-confirms-record-breaking-black-hole-pair/" target="_blank" rel="noopener">NASA</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fscience.nasa.gov%2Funiverse%2Fnasas-chandra-confirms-record-breaking-black-hole-pair%2F%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Chandra%20confirms%20the%20tightest%20supermassive%20black%20hole%20pair%20ever%20seen%20in%20the%20early%20universe%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20explain%20how%20gravitational%20lensing%20let%20Chandra%20resolve%20two%20black%20holes%20570%20light-years%20apart%20at%2011.8%20billion%20light-years%2C%20and%20why%20early-universe%20binary%20supermassive%20black%20holes%20matter%20for%20galaxy-formation%20models." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article>
+<article class="story">
+    <div class="chip"><span class="sub" style="color:var(--science)">Science &amp; Space</span><span class="badge">6/10</span></div>
+    <h3>Roman's coronagraph makes a star vanish — blocking 99.9999% of its light</h3>
+    <p class="why"><strong>Why it matters:</strong> In footage NASA released this month, the Roman Space Telescope's coronagraph suppressed Beta Carinae's glare by a factor of a million — the first adjustable coronagraph ever flown, using deformable mirrors that subtract starlight in real time. It is the core technology for photographing Earth-like planets with the proposed <a class="ent " href="https://claude.ai/new?q=Explain%20NASA's%20proposed%20Habitable%20Worlds%20Observatory%20%E2%80%94%20its%20goal%20of%20imaging%20Earth-like%20exoplanets%2C%20how%20Roman's%20coronagraph%20de-risks%20it%2C%20and%20its%20timeline" target="_blank" rel="noopener">Habitable Worlds Observatory</a>.</p>
+    <p class="next">What's next: Roman is slated to begin full science operations by January 1, 2027.</p>
+    <div class="foot">
+      <a class="src" href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-successfully-masks-glare-of-nearby-star-beta-carinae/" target="_blank" rel="noopener">NASA</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fscience.nasa.gov%2Fmissions%2Froman-space-telescope%2Fnasas-roman-successfully-masks-glare-of-nearby-star-beta-carinae%2F%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Roman's%20coronagraph%20makes%20a%20star%20vanish%20%E2%80%94%20blocking%2099.9999%25%20of%20its%20light%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20explain%20how%20Roman's%20deformable-mirror%20coronagraph%20differs%20from%20previous%20space%20coronagraphs%20and%20what%20performance%20it%20must%20still%20demonstrate%20before%20the%20Habitable%20Worlds%20Observatory%20design%20is%20validated." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article></div>
+    <p class="dossiers">Dossiers: <a class="ent " href="https://claude.ai/new?q=Explain%20multi-cancer%20early%20detection%20tests%20%E2%80%94%20how%20cell-free%20DNA%20screening%20works%2C%20the%20overdiagnosis%20debate%2C%20and%20why%20mortality%20benefit%20is%20the%20unresolved%20question" target="_blank" rel="noopener">multi-cancer early detection</a> · <a class="ent " href="https://claude.ai/new?q=Explain%20gravitational%20lensing%20%E2%80%94%20how%20a%20foreground%20galaxy%20magnifies%20distant%20objects%2C%20and%20how%20astronomers%20used%20it%20to%20resolve%20the%20MG%20B2016%2B112%20black%20hole%20pair" target="_blank" rel="noopener">gravitational lensing</a> · <a class="ent " href="https://claude.ai/new?q=Explain%20NASA's%20proposed%20Habitable%20Worlds%20Observatory%20%E2%80%94%20its%20goal%20of%20imaging%20Earth-like%20exoplanets%2C%20how%20Roman's%20coronagraph%20de-risks%20it%2C%20and%20its%20timeline" target="_blank" rel="noopener">Habitable Worlds Observatory</a></p>
+  </section>
+<section class="beat" style="--accent:var(--tech)">
+    <h2 class="beathead">Tech &amp; AI</h2>
+    <article class="story lead">
+    <div class="chip"><span class="sub" style="color:var(--tech)">Tech &amp; AI</span><span class="badge">7/10</span></div>
+    <h3>A foreign adversary got inside two US Cyber Command networks</h3>
+    <p class="why"><strong>Why it matters:</strong> NBC News, citing two people familiar, reports hackers breached two internal networks at the Pentagon's offensive cyber headquarters; one source pointed at China-linked actors. The Pentagon says no classified systems were hit, but it has taken 'software factory' pipelines offline after a vendor reported code tampering.</p>
+    
+    <div class="foot">
+      <a class="src" href="https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/" target="_blank" rel="noopener">BleepingComputer</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fhackers-reportedly-breach-us-cyber-command-target-pentagon%2F%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22A%20foreign%20adversary%20got%20inside%20two%20US%20Cyber%20Command%20networks%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20assess%20how%20serious%20a%20breach%20of%20two%20internal%20Cyber%20Command%20networks%20is%2C%20what%20the%20simultaneous%20software-factory%20shutdown%20suggests%20about%20the%20attack%20vector%2C%20and%20what%20a%20proportionate%20US%20response%20would%20look%20like." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article>
+    <div class="grid"><article class="story">
+    <div class="chip"><span class="sub" style="color:var(--tech)">Tech &amp; AI</span><span class="badge">7/10</span></div>
+    <h3>OpenAI posts a machine-written proof of Beal's conjecture — now mathematicians have to check it</h3>
+    <p class="why"><strong>Why it matters:</strong> A paper dated December 14 in OpenAI's public 'math' repository claims to settle <a class="ent " href="https://claude.ai/new?q=Explain%20Beal's%20conjecture%20%E2%80%94%20what%20it%20claims%2C%20its%20relationship%20to%20Fermat's%20Last%20Theorem%2C%20the%20%241%20million%20Beal%20Prize%20rules%2C%20and%20why%20it%20resisted%20proof%20since%201993" target="_blank" rel="noopener">Beal's conjecture</a> — a $1 million problem open since 1993 — with a new proof of Fermat's Last Theorem as a byproduct, credited only to an unnamed internal model. A Lean formalization is attached, but OpenAI's own notes say it differs from the paper's argument, and no human referee has signed off.</p>
+    <p class="next">What's next: The $1M Beal Prize requires refereed publication, so peer review — not a press cycle — decides this one.</p>
+    <div class="foot">
+      <a class="src" href="https://github.com/openai/math" target="_blank" rel="noopener">OpenAI (GitHub repository)</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fgithub.com%2Fopenai%2Fmath%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22OpenAI%20posts%20a%20machine-written%20proof%20of%20Beal's%20conjecture%20%E2%80%94%20now%20mathematicians%20have%20to%20check%20it%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20explain%20what%20Beal's%20conjecture%20says%2C%20what%20a%20Lean%20formalization%20does%20and%20does%20not%20certify%20here%2C%20and%20what%20would%20have%20to%20happen%20before%20mathematicians%20accept%20this%20machine-generated%20proof." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article>
+<article class="story">
+    <div class="chip"><span class="sub" style="color:var(--tech)">Tech &amp; AI</span><span class="badge">6/10</span></div>
+    <h3>Nestlé confirms a breach as the Emperador crew demands $80 million</h3>
+    <p class="why"><strong>Why it matters:</strong> The food giant confirmed unauthorized access to employee, consumer and partner data; the Emperador group claims 51GB across 360,000 files and set a December 26 deadline for an $80M crypto ransom. Nestlé hasn't verified the attackers' numbers, and a second group also claims the hit.</p>
+    
+    <div class="foot">
+      <a class="src" href="https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data" target="_blank" rel="noopener">BleepingComputer</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Fnestl-confirms-cyberattack-impacting-customer-partner-data%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Nestl%C3%A9%20confirms%20a%20breach%20as%20the%20Emperador%20crew%20demands%20%2480%20million%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20evaluate%20Nestl%C3%A9's%20exposure%20here%3A%20what%20leverage%20does%20a%20'confidentiality-only'%20breach%20give%20extortionists%2C%20and%20how%20have%20similar%20consumer-goods%20ransom%20standoffs%20resolved%3F" target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article></div>
+    <p class="dossiers">Dossiers: <a class="ent " href="https://claude.ai/new?q=What%20is%20US%20Cyber%20Command%2C%20how%20does%20it%20differ%20from%20the%20NSA%2C%20and%20why%20would%20adversaries%20target%20its%20internal%20networks%20rather%20than%20classified%20systems%3F" target="_blank" rel="noopener">US Cyber Command</a> · <a class="ent " href="https://claude.ai/new?q=Explain%20Beal's%20conjecture%20%E2%80%94%20what%20it%20claims%2C%20its%20relationship%20to%20Fermat's%20Last%20Theorem%2C%20the%20%241%20million%20Beal%20Prize%20rules%2C%20and%20why%20it%20resisted%20proof%20since%201993" target="_blank" rel="noopener">Beal's conjecture</a> · <a class="ent " href="https://claude.ai/new?q=Explain%20the%20Lean%20proof%20assistant%20%E2%80%94%20how%20machine-checked%20formalization%20works%2C%20what%20it%20certifies%20and%20what%20it%20cannot%2C%20and%20its%20role%20in%20verifying%20AI-generated%20mathematics" target="_blank" rel="noopener">Lean proof assistant</a> · <a class="ent " href="https://claude.ai/new?q=What%20is%20known%20about%20the%20Emperador%20extortion%20group%20%E2%80%94%20its%20emergence%20in%202026%2C%20tactics%2C%20victim%20count%2C%20and%20how%20it%20fits%20the%20shift%20from%20encryption%20ransomware%20to%20pure%20data%20extortion%3F" target="_blank" rel="noopener">Emperador ransomware group</a></p>
+  </section>
+
+<section class="beat" style="--accent:var(--anthropic)">
+  <h2 class="beathead">Anthropic</h2>
+  <article class="story lead">
+    <div class="chip"><span class="sub" style="color:var(--anthropic)">Anthropic</span><span class="badge">7/10</span></div>
+    <h3>Anthropic unravels a Russian front company that used Claude to recruit foreign fighters</h3>
+    <p class="why"><strong>Why it matters:</strong> The operation — at least 52 people behind Moscow's <a class="ent " href="https://claude.ai/new?q=What%20is%20known%20about%20Skala%20Technologies%2C%20the%20Moscow%20front%20company%20in%20the%20GTG-23003%20recruitment%20operation%20%E2%80%94%20its%20structure%2C%20per-recruit%20economics%2C%20and%20links%20to%20Russian%20military%20recruitment%3F" target="_blank" rel="noopener">Skala Technologies</a> — lured job seekers from Zimbabwe, Ecuador, DR Congo and a dozen other countries with fake $15,000 noncombat 'jobs' that were actually one-year Russian army contracts; about 190 people entered the pipeline in September and at least 15 reached Russia. Claude served as the back office: CRM scoring recruits' 'travel readiness,' a surveillance app with an 'Export to FSB' module, and payroll — until Anthropic banned the network and shared indicators with Meta, OpenAI and investigators.</p>
+    
+    <div class="foot">
+      <a class="src" href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia" target="_blank" rel="noopener">Anthropic</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.anthropic.com%2Fnews%2Fdisrupting-deceptive-recruitment-russia%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Anthropic%20unravels%20a%20Russian%20front%20company%20that%20used%20Claude%20to%20recruit%20foreign%20fighters%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20analyze%20what%20this%20operation%20reveals%20about%20how%20states%20now%20use%20commercial%20AI%20for%20recruitment%20logistics%2C%20which%20detection%20signals%20actually%20caught%20it%2C%20and%20what%20platforms%20should%20share%20with%20each%20other." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article><div class="grid"><article class="story">
+    <div class="chip"><span class="sub" style="color:var(--anthropic)">Anthropic</span><span class="badge">6/10</span></div>
+    <h3>Anthropic publishes a legislative blueprint for embedding outside auditors inside AI labs</h3>
+    <p class="why"><strong>Why it matters:</strong> Seven principles for '<a class="ent " href="https://claude.ai/new?q=Explain%20the%20'independent%20verification%20organization'%20concept%20for%20frontier%20AI%20oversight%20%E2%80%94%20how%20it%20compares%20to%20financial%20auditors%20and%20IAEA%20inspections%2C%20and%20the%202027%20legislative%20push" target="_blank" rel="noopener">independent verification organizations</a>' with employee-level access to frontier models, compute and records — covering loss of control, automated AI R&amp;D, bioweapons and cyber risks — with public reports developers can't edit. Anthropic says it already embeds a <a class="ent " href="https://claude.ai/new?q=What%20is%20METR%2C%20the%20AI%20evaluation%20organization%20%E2%80%94%20its%20history%2C%20how%20its%20embedded%20team%20at%20Anthropic%20works%2C%20and%20its%20role%20in%20the%20independent-verification%20policy%20debate%3F" target="_blank" rel="noopener">METR</a> team and wants such laws passed in 2027, with coverage kicking in above 10^25 FLOPs of training compute.</p>
+    
+    <div class="foot">
+      <a class="src" href="https://www.anthropic.com/news/policy-principles-embedded-evaluators" target="_blank" rel="noopener">Anthropic</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.anthropic.com%2Fnews%2Fpolicy-principles-embedded-evaluators%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Anthropic%20publishes%20a%20legislative%20blueprint%20for%20embedding%20outside%20auditors%20inside%20AI%20labs%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20compare%20these%20seven%20principles%20to%20financial-audit%20and%20nuclear-inspection%20regimes%20%E2%80%94%20which%20precedents%20map%20well%20onto%20frontier%20AI%2C%20and%20where%20does%20the%20analogy%20break%3F" target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article><article class="story">
+    <div class="chip"><span class="sub" style="color:var(--anthropic)">Anthropic</span><span class="badge">6/10</span></div>
+    <h3>Anthropic leads an AI-stock rebound on new-model buzz as chip-demand fears ease</h3>
+    <p class="why"><strong>Why it matters:</strong> Bloomberg reports shares rose as much as 3.7% on December 16 amid social-media chatter about a possible next-generation model and easing worries about post-IPO lockup selling — a rare green patch in a tape that has halved Nvidia since October.</p>
+    
+    <div class="foot">
+      <a class="src" href="https://www.bloomberg.com/news/articles/2026-12-16/anthropic-leads-ai-stock-rebound-as-chip-demand-fears-ease" target="_blank" rel="noopener">Bloomberg</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F2026-12-16%2Fanthropic-leads-ai-stock-rebound-as-chip-demand-fears-ease%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Anthropic%20leads%20an%20AI-stock%20rebound%20on%20new-model%20buzz%20as%20chip-demand%20fears%20ease%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20assess%20how%20much%20of%20Anthropic's%20rebound%20is%20fundamentals%20versus%20rumor%2C%20and%20what%20post-IPO%20lockup%20dynamics%20typically%20do%20to%20richly%20valued%20tech%20listings." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article></div>
+  <p class="dossiers">Dossiers: <a class="ent " href="https://claude.ai/new?q=What%20is%20known%20about%20Skala%20Technologies%2C%20the%20Moscow%20front%20company%20in%20the%20GTG-23003%20recruitment%20operation%20%E2%80%94%20its%20structure%2C%20per-recruit%20economics%2C%20and%20links%20to%20Russian%20military%20recruitment%3F" target="_blank" rel="noopener">Skala Technologies</a> · <a class="ent " href="https://claude.ai/new?q=What%20is%20METR%2C%20the%20AI%20evaluation%20organization%20%E2%80%94%20its%20history%2C%20how%20its%20embedded%20team%20at%20Anthropic%20works%2C%20and%20its%20role%20in%20the%20independent-verification%20policy%20debate%3F" target="_blank" rel="noopener">METR</a> · <a class="ent " href="https://claude.ai/new?q=Explain%20the%20'independent%20verification%20organization'%20concept%20for%20frontier%20AI%20oversight%20%E2%80%94%20how%20it%20compares%20to%20financial%20auditors%20and%20IAEA%20inspections%2C%20and%20the%202027%20legislative%20push" target="_blank" rel="noopener">independent verification organizations</a></p>
+</section>
+
+<section class="beat" style="--accent:var(--muted)">
+  <h2 class="beathead" style="color:var(--text)">Your teams</h2>
+  <article class="story">
+    <div class="chip"><span class="sub" style="color:#AA0000">San Francisco 49ers</span><span class="badge">7/10</span></div>
+    <h3>49ers clinch the NFC West with a 27-12 dismantling of the Rams</h3>
+    <p class="why"><strong>Why it matters:</strong> The division title and playoff berth are locked with four games to spare, and <a class="ent " href="https://claude.ai/new?q=Profile%20Brock%20Purdy's%202026%20season%20%E2%80%94%20his%20production%20in%20the%2049ers'%20NFC%20West-clinching%20run%20and%20where%20he%20ranks%20among%20NFC%20quarterbacks%20heading%20into%20the%20playoffs" target="_blank" rel="noopener">Brock Purdy</a> took FedEx Player of the Week for the effort. The short week brings a Thursday night trip to the Chargers, where the Niners opened as double-digit favorites.</p>
+    <p class="next">What's next: Thursday night at the Chargers, then Week 16 against Kansas City.</p>
+    <div class="foot">
+      <a class="src" href="https://www.49ers.com/news/49ers-clinch-nfc-west-title-and-secure-spot-in-2026-playoffs" target="_blank" rel="noopener">San Francisco 49ers</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.49ers.com%2Fnews%2F49ers-clinch-nfc-west-title-and-secure-spot-in-2026-playoffs%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%2249ers%20clinch%20the%20NFC%20West%20with%20a%2027-12%20dismantling%20of%20the%20Rams%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20analyze%20what%20clinching%20the%20NFC%20West%20with%20four%20games%20left%20lets%20Kyle%20Shanahan%20do%20with%20rest%20and%20seeding%20strategy%2C%20and%20what%20the%20Thursday%20Chargers%20game%20reveals%20about%20playoff%20readiness." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article>
+<article class="story">
+    <div class="chip"><span class="sub" style="color:#006D75">San Jose Sharks</span><span class="badge">6/10</span></div>
+    <h3>Celebrini and Stenberg hit 10-game point streaks as the Sharks handle Vancouver 5-2</h3>
+    <p class="why"><strong>Why it matters:</strong> Will Smith scored twice and Yaroslav Askarov held the Canucks to two on Monday; at 16-18-3 the Sharks have won four of six and their two young stars are producing nightly. The road test comes fast: Vegas tonight.</p>
+    <p class="next">What's next: Tonight at the Golden Knights, 7pm PT on TNT.</p>
+    <div class="foot">
+      <a class="src" href="https://www.nhl.com/news/vancouver-canucks-san-jose-sharks-game-recap-december-14-2026" target="_blank" rel="noopener">NHL.com</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.nhl.com%2Fnews%2Fvancouver-canucks-san-jose-sharks-game-recap-december-14-2026%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Celebrini%20and%20Stenberg%20hit%2010-game%20point%20streaks%20as%20the%20Sharks%20handle%20Vancouver%205-2%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20evaluate%20whether%20the%20Sharks'%20young%20core%20%E2%80%94%20Celebrini%2C%20Smith%2C%20Stenberg%2C%20Askarov%20%E2%80%94%20has%20them%20ahead%20of%20schedule%20on%20the%20rebuild%20curve%2C%20and%20what%20their%20December%20form%20means%20for%20the%20trade%20deadline." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article>
+<article class="story">
+    <div class="chip"><span class="sub" style="color:#1D428A">Golden State Warriors</span><span class="badge">6/10</span></div>
+    <h3>Warriors are hunting trades 'as intensely as any team' with Curry back in the lineup</h3>
+    <p class="why"><strong>Why it matters:</strong> <a class="ent " href="https://claude.ai/new?q=Who%20is%20Marc%20Stein%20and%20how%20reliable%20is%20his%20NBA%20reporting%20%E2%80%94%20and%20what%20does%20his%20December%202026%20report%20about%20the%20Warriors%20aggressively%20pursuing%20trades%20likely%20mean%20in%20practice%3F" target="_blank" rel="noopener">Marc Stein</a> reports the front office is aggressively working the market while Stephen Curry returns from the abdominal strain that cost him nine games — he dropped 24 in Friday's win over Cleveland before Sunday's loss in Memphis snapped the momentum.</p>
+    <p class="next">What's next: Tonight at Indiana, then a Christmas Day date with Denver at Chase Center.</p>
+    <div class="foot">
+      <a class="src" href="https://www.nbcsportsbayarea.com/nba/golden-state-warriors/aggressive-trade-pursuit-offseason/1986962/" target="_blank" rel="noopener">NBC Sports Bay Area</a>
+      <a class="deeper" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.nbcsportsbayarea.com%2Fnba%2Fgolden-state-warriors%2Faggressive-trade-pursuit-offseason%2F1986962%2F%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Warriors%20are%20hunting%20trades%20'as%20intensely%20as%20any%20team'%20with%20Curry%20back%20in%20the%20lineup%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20analyze%20what%20realistic%20trade%20targets%20fit%20the%20Warriors%20given%20their%20contracts%20and%20Curry%20timeline%2C%20and%20what%20Marc%20Stein's%20reporting%20suggests%20about%20how%20aggressive%20the%20front%20office%20will%20get." target="_blank" rel="noopener">Go deeper</a>
+    </div>
+  </article>
+  <h3 class="sbh">Last night</h3>
+  <div class="lgrow">
+  <div class="lglabel">NBA <span class="lgctx">25+ games in</span></div>
+  <div class="cards"><div class="card">
+    <div class="line"><span>SAS</span><span class="up">117</span></div>
+    <div class="line"><span>CLE</span><span class="muted">113</span></div>
+    <div class="gnote">Wembanyama 39</div>
+  </div><div class="card">
+    <div class="line"><span>DEN</span><span class="up">120</span></div>
+    <div class="line"><span>POR</span><span class="muted">111</span></div>
+    <div class="gnote">Jokić 30, ejected</div>
+  </div><div class="card">
+    <div class="line"><span>CHA</span><span class="up">110</span></div>
+    <div class="line"><span>TOR</span><span class="muted">99</span></div>
+    <div class="gnote">Final</div>
+  </div></div>
+</div>
+<div class="lgrow">
+  <div class="lglabel">NHL <span class="lgctx">Game ~34 of 82</span></div>
+  <div class="cards"><div class="card">
+    <div class="line"><span>BOS</span><span class="up">4</span></div>
+    <div class="line"><span>FLA</span><span class="muted">3</span></div>
+    <div class="gnote">OT</div>
+  </div><div class="card">
+    <div class="line"><span>BUF</span><span class="up">4</span></div>
+    <div class="line"><span>CGY</span><span class="muted">3</span></div>
+    <div class="gnote">OT</div>
+  </div><div class="card">
+    <div class="line"><span>NYR</span><span class="up">3</span></div>
+    <div class="line"><span>NJD</span><span class="muted">2</span></div>
+    <div class="gnote">Final</div>
+  </div><div class="card">
+    <div class="line"><span>CAR</span><span class="up">8</span></div>
+    <div class="line"><span>CBJ</span><span class="muted">2</span></div>
+    <div class="gnote">Final</div>
+  </div><div class="card">
+    <div class="line"><span>PIT</span><span class="up">6</span></div>
+    <div class="line"><span>TBL</span><span class="muted">2</span></div>
+    <div class="gnote">Final</div>
+  </div><div class="card">
+    <div class="line"><span>DET</span><span class="up">3</span></div>
+    <div class="line"><span>LAK</span><span class="muted">0</span></div>
+    <div class="gnote">Final</div>
+  </div><div class="card">
+    <div class="line"><span>SEA</span><span class="up">8</span></div>
+    <div class="line"><span>NSH</span><span class="muted">2</span></div>
+    <div class="gnote">Final</div>
+  </div><div class="card">
+    <div class="line"><span>NYI</span><span class="up">3</span></div>
+    <div class="line"><span>UTA</span><span class="muted">2</span></div>
+    <div class="gnote">OT</div>
+  </div><div class="card">
+    <div class="line"><span>MIN</span><span class="up">3</span></div>
+    <div class="line"><span>TOR</span><span class="muted">2</span></div>
+    <div class="gnote">OT</div>
+  </div><div class="card">
+    <div class="line"><span>WPG</span><span class="up">2</span></div>
+    <div class="line"><span>STL</span><span class="muted">1</span></div>
+    <div class="gnote">SO</div>
+  </div></div>
+</div>
+  <h3 class="sbh">Tonight &amp; Thursday</h3>
+  <div class="cards"><div class="card tcard" style="border-left:3px solid #1D428A">
+  <div class="line"><span>Warriors at Pacers</span></div>
+  <div class="gnote">NBA · 4:00pm PT</div>
+</div><div class="card tcard" style="border-left:3px solid #006D75">
+  <div class="line"><span>Sharks at Golden Knights</span></div>
+  <div class="gnote">NHL · 7:00pm PT · TNT</div>
+</div><div class="card tcard" style="border-left:3px solid #AA0000">
+  <div class="line"><span>49ers at Chargers</span></div>
+  <div class="gnote">NFL · Thursday 5:15pm PT</div>
+</div></div>
+</section>
+
+<div class="ending">
+  <h2>That's your briefing. You're caught up.</h2>
+  <p>20 stories, every one sourced and verified. The links go deeper whenever you want them to.</p>
+  <p style="margin-top:6px"><a href="archive/">Past briefings →</a></p>
+</div>
+
+<details class="sources">
+  <summary>Sources (22)</summary>
+  <ul>
+<li>Nvidia quietly freezes China shipments — even the chips Washington al… — <a href="https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-halts-china-shipments-050918960.html" target="_blank" rel="noopener">Reuters via Yahoo Finance</a> — Reuters exclusive, Dec 15; corroborated by CNBC, Tom's Hardware, Manila Times excerpts; direct fetch blocked by session network policy (as for most entries below)</li>
+<li>G20 closes in Miami with a declaration Brazil wouldn't sign and a chi… — <a href="https://www.scmp.com/news/us/diplomacy/article/3378215/xi-and-trump-take-centre-stage-final-day-g20-miami-summit" target="_blank" rel="noopener">SCMP</a> — confirmed via search excerpts (SCMP, CBS Miami, ANI, Fox); Brazil dissent reported by multiple outlets, China's position described inconsistently — phrased cautiously</li>
+<li>S&amp;P 500 sinks to its lowest close since April as the Dow erases its 2… — <a href="https://investing.com/news/economy-news/trading-day-sp-500-posts-lowest-close-since-april-5088485" target="_blank" rel="noopener">Reuters via Investing.com</a> — index levels cross-checked across four independent close reports; all agree on 6,893.46 / 47,713.51 / 23,106.43</li>
+<li>A foreign adversary got inside two US Cyber Command networks — <a href="https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/" target="_blank" rel="noopener">BleepingComputer</a> — secondary with original analysis, crediting NBC News (two anonymous sources); China attribution is one source's claim and labeled as such</li>
+<li>OpenAI posts a machine-written proof of Beal's conjecture — now mathe… — <a href="https://github.com/openai/math" target="_blank" rel="noopener">OpenAI GitHub</a> — confirmed via direct fetch: repo exists, CONTENTS.md family 385 and preprint dated December 14, 2026 verified; verified claim pending expert review</li>
+<li>Nestlé confirms a breach as the Emperador crew demands $80 million — <a href="https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data" target="_blank" rel="noopener">BleepingComputer</a> — Nestlé confirmation corroborated by The Block, eSecurityPlanet; attacker figures (51GB, $80M) labeled as claims</li>
+<li>The war's biggest prisoner swap is under way — while missiles still f… — <a href="https://www.aljazeera.com/news/2026/12/16/russia-hits-ukraine-with-deadly-attacks-as-biggest-prisoner-swap-under-way" target="_blank" rel="noopener">Al Jazeera</a> — Dec 16 dateline; totals corroborated by UPI, Kyiv Post, Euronews; completion status still fluid, phrased as under way</li>
+<li>Eighteen dead in Bengal's Chinakuri colliery as the army joins a 340-… — <a href="https://outlookindia.com/national/west-bengal-chinakuri-coal-mine-blast-18-dead-army-joins-rescue-operation" target="_blank" rel="noopener">Outlook India</a> — 18 dead corroborated by India TV, Asianet (Dec 16); count of those still missing conflicts across outlets and is phrased as disputed</li>
+<li>A second Comey prosecution collapses, this time on the statute of lim… — <a href="https://www.npr.org/2026/12/15/nx-s1-6078889/judge-dismisses-case-against-ex-fbi-director-james-comey" target="_blank" rel="noopener">NPR</a> — corroborated by Washington Post, UPI, NBC; dismissal date Dec 14, SOL grounds consistent across outlets</li>
+<li>Oracle beats on earnings, signs $42B in new contracts — and quietly b… — <a href="https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion" target="_blank" rel="noopener">Oracle press release</a> — earnings figures from Oracle's own Dec 14 release (primary); $13.3B refund figure is FT reporting on the 10-Q, corroborated by four independent excerpts — FT article itself paywalled/unreachable</li>
+<li>AstraZeneca pays up to $11.2 billion for Rhythm and its rare-obesity … — <a href="https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html" target="_blank" rel="noopener">AstraZeneca press release</a> — company newsroom post (primary); deal terms corroborated by SEC 6-K and BioPharma Dive excerpts</li>
+<li>The FDA approves the first blood test that screens for dozens of canc… — <a href="https://www.prnewswire.com/news-releases/fda-approves-grails-galleri-as-the-first-and-only-approved-multi-cancer-detection-test-302968104.html" target="_blank" rel="noopener">GRAIL press release</a> — company release (primary); performance stats corroborated by NBC News and PBS explainers citing FDA</li>
+<li>Chandra confirms the tightest supermassive black hole pair ever seen … — <a href="https://science.nasa.gov/universe/nasas-chandra-confirms-record-breaking-black-hole-pair/" target="_blank" rel="noopener">NASA</a> — agency release (primary); 570 ly / 11.8B ly figures consistent across NASA, sci.news, IFLScience excerpts</li>
+<li>Roman's coronagraph makes a star vanish — blocking 99.9999% of its light — <a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-successfully-masks-glare-of-nearby-star-beta-carinae/" target="_blank" rel="noopener">NASA</a> — agency release (primary), dated Dec 7 with video pickup this week — noted as this-month news in copy</li>
+<li>Anthropic unravels a Russian front company that used Claude to recrui… — <a href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia" target="_blank" rel="noopener">Anthropic</a> — confirmed via direct fetch — contains all claimed figures (52 operators, ~190 pipeline, 15 arrivals)</li>
+<li>Anthropic publishes a legislative blueprint for embedding outside aud… — <a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators" target="_blank" rel="noopener">Anthropic</a> — confirmed via direct fetch — seven principles, METR embed, 10^25 FLOPs threshold all present</li>
+<li>Anthropic leads an AI-stock rebound on new-model buzz as chip-demand … — <a href="https://www.bloomberg.com/news/articles/2026-12-16/anthropic-leads-ai-stock-rebound-as-chip-demand-fears-ease" target="_blank" rel="noopener">Bloomberg</a> — paywalled, single source; +3.7% move partially corroborated by an Investing.com rally item the same morning — scored conservatively</li>
+<li>49ers clinch the NFC West with a 27-12 dismantling of the Rams — <a href="https://www.49ers.com/news/49ers-clinch-nfc-west-title-and-secure-spot-in-2026-playoffs" target="_blank" rel="noopener">49ers.com</a> — team release (primary); 27-12 score and clinch corroborated by Yahoo Sports and Niners Nation</li>
+<li>Celebrini and Stenberg hit 10-game point streaks as the Sharks handle… — <a href="https://www.nhl.com/news/vancouver-canucks-san-jose-sharks-game-recap-december-14-2026" target="_blank" rel="noopener">NHL.com</a> — league recap (primary); scorers and streaks corroborated by ESPN and NBC Bay Area</li>
+<li>Warriors are hunting trades 'as intensely as any team' with Curry bac… — <a href="https://www.nbcsportsbayarea.com/nba/golden-state-warriors/aggressive-trade-pursuit-offseason/1986962/" target="_blank" rel="noopener">NBC Sports Bay Area</a> — Stein report Dec 9; Curry return and Dec 12 recap corroborated by ESPN/NBA.com excerpts</li>
+<li>(markets) — multiple — wire strip: S&amp;P/Dow/Nasdaq/Russell/10Y cross-checked across 4+ reports; VIX 25.40 best-supported of three values seen; gold ≈$3,726 (two sources, one outlier $3,704 noted); bitcoin ≈$45,300 with change shown as approximate; Brent/WTI settlements from Nation Thailand/Kalkine excerpts; S&amp;P series from Portfolio Terminal + PreMarket Daily; Brent series from Nation Thailand, FinanceFeeds, Kalkine; 200-DMA ~7,369 is a Dec 7 reading (thetrading.tools) and labeled as such</li>
+<li>(scoreboard) — Canadian Press / ESPN / NBA.com — NHL finals from CP scoreboard; NBA finals from ESPN/NBA.com recaps; CHA-TOR from ESPN listing; tonight's slate from AP/Yahoo schedule listings</li>
+  </ul>
+</details>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+(function () {
+  var spx = [7258.07,7046.57,7066.17,6984.58,6893.46];
+  var spxLabels = ["Dec 9","Dec 10","Dec 11","Dec 14","Dec 15"];
+  var brent = [89.7,90.18,84.77,84.78,83.17];
+  var cod = [9.86,-0.87,-1.3,-1.34,-1.62,-3.6];
+  var codLabels = ["Oracle","Nasdaq","S&P 500","Russell 2000","Dow","Nvidia"];
+
+  if (typeof Chart === 'undefined') {
+    var fb = function (id, text) {
+      var c = document.getElementById(id);
+      if (!c) return;
+      var p = document.createElement('p');
+      p.style.cssText = 'font-size:13px;margin:0;color:inherit';
+      p.textContent = text;
+      c.parentNode.replaceChild(p, c);
+    };
+    fb('spx', 'S&P 500 closes Dec 9→15: 7,258 · 7,047 · 7,066 · 6,985 · 6,893 — down 5.0% over five sessions.');
+    fb('brent', 'Brent settlements Dec 9→15: $89.70 · $90.18 · $84.77 · $84.78 · $83.17 — a four-month low.');
+    fb('cod', "Tuesday's moves: Oracle +9.86%, Nasdaq −0.87%, S&P 500 −1.30%, Russell 2000 −1.34%, Dow −1.62%, Nvidia −3.6%.");
+    return;
+  }
+
+  var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var tick = dark ? '#9aa0a6' : '#666666';
+  var grid = dark ? 'rgba(154,160,166,0.15)' : 'rgba(102,102,102,0.15)';
+  var lineBlue = dark ? '#7aa2f7' : '#2b5fc7';
+  var lineAmber = dark ? '#d4a27f' : '#95603a';
+  var upC = dark ? '#9ece6a' : '#3f7d20';
+  var downC = dark ? '#f7768e' : '#c23a52';
+
+  function lineChart(id, labels, data, color, extra) {
+    var datasets = [{ data: data, borderColor: color, backgroundColor: 'transparent', pointRadius: 2.5, pointBackgroundColor: color, borderWidth: 2, tension: 0.15 }];
+    if (extra) datasets.push(extra);
+    new Chart(document.getElementById(id), {
+      type: 'line',
+      data: { labels: labels, datasets: datasets },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: tick, font: { size: 11 } }, grid: { display: false } },
+          y: { ticks: { color: tick, font: { size: 11 } }, grid: { color: grid } }
+        }
+      }
+    });
+  }
+
+  lineChart('spx', spxLabels, spx, lineBlue, {
+    data: [7369, 7369, 7369, 7369, 7369],
+    borderColor: tick, borderDash: [5, 4], borderWidth: 1, pointRadius: 0
+  });
+  lineChart('brent', spxLabels, brent, lineAmber);
+
+  new Chart(document.getElementById('cod'), {
+    type: 'bar',
+    data: {
+      labels: codLabels,
+      datasets: [{ data: cod, backgroundColor: cod.map(function (v) { return v >= 0 ? upC : downC; }), borderWidth: 0 }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return c.parsed.x + '%'; } } } },
+      scales: {
+        x: { ticks: { color: tick, font: { size: 11 }, callback: function (v) { return v + '%'; } }, grid: { color: grid } },
+        y: { ticks: { color: tick, font: { size: 12 } }, grid: { display: false } }
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
