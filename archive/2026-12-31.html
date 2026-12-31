@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Morning Briefing — December 31, 2026</title>
+<style>
+:root{--bg:#0f1115;--surface:#171a21;--border:#2a2f3a;--text:#e8e8e8;--muted:#9aa0a6;
+--up:#9ece6a;--down:#f7768e;--tech:#7aa2f7;--world:#f7768e;--business:#9ece6a;--science:#bb9af7;--anthropic:#d4a27f;}
+@media (prefers-color-scheme: light){:root{--bg:#fafaf8;--surface:#ffffff;--border:#e3e3de;--text:#1f1f1f;--muted:#666666;
+--up:#3f7d20;--down:#c4304f;--tech:#2b5fc7;--world:#c4304f;--business:#3f7d20;--science:#7847c2;--anthropic:#a06a3c;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+main{max-width:720px;margin:0 auto;padding:24px 18px 64px;}
+a{color:inherit}
+.serif{font-family:"Iowan Old Style",Palatino,Georgia,serif}
+.mono,.badge,.wire,.sopv,.readtime,.card,.lglabel{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.up{color:var(--up)}.dn{color:var(--down)}.mut{color:var(--muted)}
+/* wire */
+.wire{font-size:13px;line-height:1.9;color:var(--text)}
+.wire .wn{color:var(--muted)}
+.wsep{color:var(--border);margin:0 7px}
+.wirelabel{font-size:12px;color:var(--muted);margin:6px 0 0}
+/* lede */
+.lede{margin:34px 0 10px}
+.dateline{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.lede h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:500;font-size:23px;line-height:1.3;margin:0 0 12px}
+.narrative{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:17px;line-height:1.65;margin:0 0 12px}
+.readtime{font-size:12px;color:var(--muted);margin:0}
+/* entity links */
+.ent{color:var(--ec,var(--tech));text-decoration:none;border-bottom:1px dotted var(--ec,var(--tech))}
+/* state of play */
+.sop{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:26px 0}
+.sopc{padding:14px 10px;border-left:1px solid var(--border)}
+.sopc:first-child{border-left:none}
+.sopv{font-size:18px}
+.sopl{font-size:13px;margin-top:4px;font-weight:500}
+.sopx{font-size:12px;color:var(--muted);margin-top:2px}
+@media (max-width:640px){.sop{grid-template-columns:repeat(2,1fr)}.sopc{border-left:none;border-top:1px solid var(--border)}.sopc:first-child,.sopc:nth-child(2){border-top:none}}
+/* charts */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0}
+@media (max-width:640px){.charts{grid-template-columns:1fr}}
+.chartbox{background:var(--surface);border:1px solid var(--border);padding:14px}
+.chartbox h4{margin:0 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.chartbox .anno{font-size:12px;color:var(--muted);margin:10px 0 0}
+.cotd{margin:0 0 26px}
+canvas{max-width:100%}
+/* sections */
+section{margin:38px 0 0}
+section h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;border-bottom:1px solid;padding-bottom:8px;margin:0 0 18px}
+.story{margin:0 0 22px}
+.story h3{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:500;font-size:18px;line-height:1.35;margin:8px 0 8px}
+.story.lead h3{font-size:21px}
+.chip{display:flex;align-items:center;gap:8px}
+.sub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.badge{font-size:11px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:1px 6px}
+.why{font-size:15px;margin:0 0 6px}
+.why strong{font-weight:500}
+.next{font-size:14px;font-style:italic;color:var(--muted);margin:0 0 6px}
+.foot{display:flex;align-items:center;gap:14px;margin-top:8px}
+.srclink{font-size:13px;color:var(--muted)}
+.gd{font-size:13px;text-decoration:none;color:var(--text);border:1px solid var(--border);background:var(--surface);padding:4px 10px}
+.gd:hover{border-color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;border-top:1px solid var(--border);padding-top:18px}
+.grid .story:nth-child(odd){border-right:1px solid var(--border);padding-right:28px;margin-right:-14px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.grid .story:nth-child(odd){border-right:none;padding-right:0;margin-right:0}}
+/* scoreboard */
+.lgrow{margin:14px 0}
+.lglabel{font-size:12px;color:var(--muted);margin-bottom:8px}
+.lgctx{color:var(--muted);opacity:.8;margin-left:8px}
+.cards{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.cards::-webkit-scrollbar{display:none}
+.card{min-width:120px;flex:0 0 auto;background:var(--surface);border:1px solid var(--border);padding:8px 10px;font-size:13px}
+.card .ln{display:flex;justify-content:space-between;gap:12px}
+.card .st{font-size:11px;color:var(--muted);margin-top:4px}
+/* ending */
+.ending{text-align:center;margin:56px 0 0}
+.ending h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:500;font-size:21px;border:none;letter-spacing:0;text-transform:none;margin:0 0 6px;color:var(--text)}
+.ending p{font-size:13px;color:var(--muted);margin:0}
+.ending a{color:var(--muted)}
+/* sources */
+details{margin:40px 0 0;border-top:1px solid var(--border);padding-top:14px}
+summary{cursor:pointer;font-size:13px;color:var(--muted)}
+details ul{list-style:none;padding:0;margin:12px 0 0}
+details li{font-size:12px;color:var(--muted);padding:5px 0;border-bottom:1px solid var(--border);line-height:1.5}
+details a{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<div class="wire"><span class="wi"><span class="wn">S&amp;P 500</span> 7,331.44 <span class="dn">−0.84%</span></span><span class="wsep">·</span><span class="wi"><span class="wn">Dow</span> 49,963 <span class="dn">−0.98%</span></span><span class="wsep">·</span><span class="wi"><span class="wn">Nasdaq</span> 24,730 <span class="dn">−0.83%</span></span><span class="wsep">·</span><span class="wi"><span class="wn">Russell 2000</span> 2,645.17 <span class="dn">−1.53%</span></span><span class="wsep">·</span><span class="wi"><span class="wn">VIX</span> 16.82 <span class="dn">+8.17%</span></span><span class="wsep">·</span><span class="wi"><span class="wn">10-yr</span> 5.06%</span><span class="wsep">·</span><span class="wi"><span class="wn">Brent</span> $87.03 <span class="dn">−2.62%</span></span><span class="wsep">·</span><span class="wi"><span class="wn">WTI</span> $76.36 <span class="dn">−3.26%</span></span><span class="wsep">·</span><span class="wi"><span class="wn">Gold</span> $3,522.69 <span class="dn">−0.53%</span></span><span class="wsep">·</span><span class="wi"><span class="wn">Bitcoin</span> $49,938</span></div><p class="wirelabel">Wednesday, Dec 30 close — the final session of 2026 opens today; oil up ~4% in early Thursday trading on the Iran report</p>
+<header class="lede">
+<p class="dateline">Thursday, December 31, 2026 — generated 6:40am PT</p>
+<h1>The year ends the way it traded: one headline from escalation</h1>
+<p class="narrative">The New York Times reported this morning that President Trump is seriously weighing a fresh round of strikes on Iran, and oil — already up roughly 43% this year — jumped nearly 4% before the final session of 2026 even opened. The same Washington that is weighing missiles spent Wednesday raising economic walls: a signed <a class="ent" style="--ec:var(--tech)" href="https://claude.ai/new?q=Explain%20the%20Connected%20Vehicle%20Security%20Act%20signed%20December%2030%2C%202026%20%E2%80%94%20what%20it%20bans%2C%20the%20ownership%20thresholds%2C%20and%20how%20a%2015-year%20car%20ban%20reshapes%20the%20global%20auto%20market" target="_blank" rel="noopener">ban on Chinese cars</a>, a 15% copper tariff, and a unanimous House vote to lock <a class="ent" style="--ec:var(--tech)" href="https://claude.ai/new?q=Explain%20the%20Export%20Controls%20Modernization%20Act%20of%202026%20and%20the%20MATCH%20Act%20%E2%80%94%20what%20they%20codify%2C%20why%20Congress%20passed%20them%20unanimously%2C%20and%20what%20they%20mean%20for%20Nvidia%20and%20its%20Chinese%20customers%20in%202027" target="_blank" rel="noopener">AI chip export controls</a> into statute. The Fed&rsquo;s minutes promised more rate hikes in 2027 with the <a class="ent" style="--ec:var(--tech)" href="https://claude.ai/new?q=Why%20does%20a%205%25%2010-year%20Treasury%20yield%20matter%20%E2%80%94%20for%20mortgages%2C%20equity%20valuations%20and%20US%20government%20debt%20service%20%E2%80%94%20and%20how%20unusual%20is%20it%20historically%3F" target="_blank" rel="noopener">10-year yield</a> already at 5.06%, while an AI-assisted hacking wave — code stolen from two <a class="ent" style="--ec:var(--tech)" href="https://claude.ai/new?q=What%20is%20known%20about%20the%20December%202026%20theft%20of%20code%20from%20two%20of%20Google%26rsquo%3Bs%20Gemini%20models%2C%20and%20why%20did%20it%20trigger%20an%20FBI%20investigation%20and%20a%20cybersecurity%20stock%20rally%3F" target="_blank" rel="noopener">Gemini models</a>, intrusions blocked at Anthropic — added $61 billion to cybersecurity stocks in a single session. The one genuinely quiet place tonight is the Ukrainian front, where a <a class="ent" style="--ec:var(--tech)" href="https://claude.ai/new?q=Summarize%20the%20state%20of%20Russia%26ndash%3BUkraine%20diplomacy%20at%20the%20end%20of%202026%20%E2%80%94%20the%20Abu%20Dhabi%20prisoner%20track%2C%20the%20New%20Year%20ceasefire%2C%20and%20the%20odds%20that%20suspended%20talks%20restart%20in%202027" target="_blank" rel="noopener">48-hour New Year truce</a> is holding and 1,400 prisoners are going home. That is the handoff to 2027: cheap money is gone, the walls are up, and the guns are only briefly silent.</p>
+<p class="readtime">~5 min read — 18 stories across 5 beats, plus your teams</p>
+</header>
+<div class="sop"><div class="sopc"><div class="sopv dn">5.06%</div><div class="sopl">10-year Treasury yield</div><div class="sopx">Wednesday close — the Fed&#x27;s minutes point to more hikes in 2027</div></div><div class="sopc"><div class="sopv ">+43%</div><div class="sopl">Brent crude in 2026</div><div class="sopx">Biggest annual oil gain since 2021, built on the Hormuz crisis</div></div><div class="sopc"><div class="sopv dn">43</div><div class="sopl">Gulf tanker attacks in December</div><div class="sopx">A 2026 monthly high as Houthi and Iran-linked strikes spread</div></div><div class="sopc"><div class="sopv up">1,400</div><div class="sopl">prisoners going home</div><div class="sopx">Russia–Ukraine swap completes today under the New Year truce</div></div><div class="sopc"><div class="sopv dn">−44%</div><div class="sopl">Bitcoin in 2026</div><div class="sopx">From $87,498 to under $50,000 as risk appetite drained</div></div></div>
+<div class="charts">
+<div class="chartbox"><h4>S&amp;P 500 — last five closes</h4><canvas id="spChart" height="190"></canvas>
+<p class="anno">Three straight losing sessions since the Christmas-week peak — the Fed&rsquo;s hawkish minutes erased December&rsquo;s late gains.</p></div>
+<div class="chartbox"><h4>Brent — last five settlements ($/bbl)</h4><canvas id="brentChart" height="190"></canvas>
+<p class="anno">A surprise US inventory build pulled Brent under $88 — before Thursday&rsquo;s Iran-strike report sent it sharply back up.</p></div>
+</div>
+<div class="chartbox cotd"><h4>Chart of the day — 2026 scoreboard (% change on the year)</h4><canvas id="cotdChart" height="170"></canvas>
+<p class="anno">The year energy beat tech: the Hormuz crisis repriced oil while export controls and rate fears dragged the market&rsquo;s former leaders. <a class="ent" style="--ec:var(--tech)" href="https://claude.ai/new?q=Analyze%20Nvidia%27s%202026%20%E2%80%94%20a%20roughly%2024%25%20stock%20decline%2C%20unanimous%20export-control%20legislation%2C%20an%20S%26P%20credit-rating%20cut%20%E2%80%94%20and%20build%20the%20bull%20and%20bear%20cases%20for%20AI%20chip%20demand%20in%202027" target="_blank" rel="noopener">Nvidia&rsquo;s 2027</a> is the swing variable.</p></div>
+<section id="world"><h2 style="color:var(--world);border-color:var(--world)">World &amp; Geopolitics</h2>
+<article class="story lead">
+<div class="chip"><span class="sub" style="color:var(--world)">World &amp; Geopolitics</span><span class="badge">9/10</span></div>
+<h3>Trump is weighing a new round of strikes on Iran, oil spikes on the year&#x27;s final day</h3>
+<p class="why"><strong>Why it matters:</strong> Brent jumped nearly 4% within hours of the New York Times report — on top of a 2026 gain of roughly 43% built largely on this conflict. Attacks on Gulf tankers hit 43 in December, a monthly high, and the <a class="ent" style="--ec:var(--world)" href="https://claude.ai/new?q=What%20are%20Yemen%27s%20Houthis%2C%20who%20backs%20them%2C%20and%20how%20have%20their%20attacks%20on%20Saudi%20ports%20and%20Red%20Sea%20shipping%20shaped%20the%20oil%20market%20in%202026%3F" target="_blank" rel="noopener">Houthis</a> have told shippers to evacuate seven Saudi Red Sea ports.</p>
+<p class="next">What&rsquo;s next: The Times reports Trump has weighed and pulled back from new strikes several times this year; Iran has not answered a US proposal for direct talks.</p>
+<div class="foot"><a class="srclink" href="https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran" target="_blank" rel="noopener">Al Jazeera</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.aljazeera.com%2Feconomy%2F2026%2F12%2F31%2Foil-prices-spike-after-reports-trump-considering-new-strikes-on-iran%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Trump%20is%20weighing%20a%20new%20round%20of%20strikes%20on%20Iran%2C%20oil%20spikes%20on%20the%20year%27s%20final%20day%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20assess%20what%20a%20renewed%20US%20strike%20campaign%20against%20Iran%20would%20mean%20for%20oil%20supply%2C%20tanker%20insurance%20and%20shipping%20routes%2C%20and%20the%202027%20inflation%20picture." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<div class="grid">
+<article class="story">
+<div class="chip"><span class="sub" style="color:var(--world)">World &amp; Geopolitics</span><span class="badge">8/10</span></div>
+<h3>Russia and Ukraine swap 1,400 prisoners as a 48-hour New Year truce takes hold</h3>
+<p class="why"><strong>Why it matters:</strong> The exchange — 700 from each side, finishing today — is the largest of the war and one of the few concrete results of the US-mediated Abu Dhabi track announced by negotiator <a class="ent" style="--ec:var(--world)" href="https://claude.ai/new?q=Profile%20Vladimir%20Medinsky%20%E2%80%94%20Russia%27s%20chief%20negotiator%20with%20Ukraine%2C%20his%20background%2C%20and%20his%20role%20in%20the%20Abu%20Dhabi%20prisoner-exchange%20track" target="_blank" rel="noopener">Vladimir Medinsky</a>. Hours before the truce, Russia fired roughly 55 missiles and 350 drones at Ukraine&#x27;s energy grid.</p>
+<p class="next">What&rsquo;s next: The truce expires 21:01 GMT Friday; the US and Russia have reportedly agreed to restart suspended peace talks in the new year.</p>
+<div class="foot"><a class="srclink" href="https://www.cbsnews.com/news/ukraine-russia-prisoner-of-war-exchange-deadly-strikes-ahead-of-truce/" target="_blank" rel="noopener">CBS News</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.cbsnews.com%2Fnews%2Fukraine-russia-prisoner-of-war-exchange-deadly-strikes-ahead-of-truce%2F%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Russia%20and%20Ukraine%20swap%201%2C400%20prisoners%20as%20a%2048-hour%20New%20Year%20truce%20takes%20hold%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20evaluate%20whether%20the%20Abu%20Dhabi%20prisoner-exchange%20track%20can%20become%20a%20real%20negotiating%20channel%20in%202027%2C%20and%20what%20each%20side%27s%20minimum%20terms%20appear%20to%20be." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<article class="story">
+<div class="chip"><span class="sub" style="color:var(--world)">World &amp; Geopolitics</span><span class="badge">7/10</span></div>
+<h3>Trump tells Congress the Havana strikes were &#x27;limited, measured, planned&#x27;</h3>
+<p class="why"><strong>Why it matters:</strong> The <a class="ent" style="--ec:var(--world)" href="https://claude.ai/new?q=Explain%20the%201973%20War%20Powers%20Resolution%20%E2%80%94%20what%20notification%20it%20requires%2C%20how%20presidents%20have%20worked%20around%20it%2C%20and%20how%20it%20applies%20to%20the%20December%202026%20US%20strikes%20on%20Cuba" target="_blank" rel="noopener">war-powers letter</a> confirms Monday&#x27;s strikes targeted the La Habana Naval Shipyard, which the White House calls Cuba&#x27;s hub for missile and drone systems. Cuba severed diplomatic relations the same day, and Trump has warned that &#x27;Phase 1 is not the end.&#x27;</p>
+<p class="next">What&rsquo;s next: Senate Democrats have filed a war powers resolution to force a vote on any further action.</p>
+<div class="foot"><a class="srclink" href="https://www.pbs.org/newshour/politics/trump-calls-cuba-strikes-limited-measured-planned-in-formal-notification-to-congress" target="_blank" rel="noopener">PBS NewsHour</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.pbs.org%2Fnewshour%2Fpolitics%2Ftrump-calls-cuba-strikes-limited-measured-planned-in-formal-notification-to-congress%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Trump%20tells%20Congress%20the%20Havana%20strikes%20were%20%27limited%2C%20measured%2C%20planned%27%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20analyze%20the%20legal%20basis%20the%20letter%20claims%2C%20how%20it%20compares%20with%20past%20war-powers%20notifications%2C%20and%20what%20Congress%20can%20actually%20do%20about%20further%20strikes." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<article class="story">
+<div class="chip"><span class="sub" style="color:var(--world)">World &amp; Geopolitics</span><span class="badge">7/10</span></div>
+<h3>34 men kidnapped from a church in Mozambique found beheaded</h3>
+<p class="why"><strong>Why it matters:</strong> Militants stormed a Catholic chapel in Manlia, Niassa province, on Dec. 20, killed two worshippers and marched off about 50 men; 16 are still missing, and a security source told Reuters that Islamic State claimed the attack. The <a class="ent" style="--ec:var(--world)" href="https://claude.ai/new?q=Explain%20the%20Islamist%20insurgency%20in%20northern%20Mozambique%20%E2%80%94%20who%20the%20fighters%20are%2C%20the%20Islamic%20State%20affiliation%2C%20and%20why%20violence%20has%20spread%20from%20Cabo%20Delgado%20into%20Niassa%20province" target="_blank" rel="noopener">nine-year insurgency</a> has killed about 6,600 people and displaced more than a million.</p>
+
+<div class="foot"><a class="srclink" href="https://www.cbsnews.com/news/men-beheaded-kidnapped-catholic-church-mozambique/" target="_blank" rel="noopener">CBS News</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.cbsnews.com%2Fnews%2Fmen-beheaded-kidnapped-catholic-church-mozambique%2F%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%2234%20men%20kidnapped%20from%20a%20church%20in%20Mozambique%20found%20beheaded%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20explain%20why%20the%20insurgency%20is%20spreading%20southwest%20into%20Niassa%2C%20what%20it%20means%20for%20the%20Cabo%20Delgado%20gas%20projects%2C%20and%20what%20regional%20forces%20are%20doing%20about%20it." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+</div>
+</section>
+<section id="business"><h2 style="color:var(--business);border-color:var(--business)">Business &amp; Markets</h2>
+<article class="story lead">
+<div class="chip"><span class="sub" style="color:var(--business)">Business &amp; Markets</span><span class="badge">8/10</span></div>
+<h3>The Fed&#x27;s minutes point to more hikes in 2027 — and markets believed them</h3>
+<p class="why"><strong>Why it matters:</strong> &#x27;Almost all&#x27; officials at the Dec. 8–9 meeting saw further rate increases as likely appropriate, and some floated 50-basis-point moves if <a class="ent" style="--ec:var(--business)" href="https://claude.ai/new?q=Explain%20core%20PCE%20inflation%20%E2%80%94%20why%20the%20Fed%20prefers%20it%2C%20why%20it%20accelerated%20to%20a%20three-year%20high%20in%20late%202026%2C%20and%20what%20readings%20would%20let%20the%20Fed%20stop%20hiking" target="_blank" rel="noopener">core PCE inflation</a> doesn&#x27;t bend from its three-year high. With the benchmark at 4.00–4.25% after two 2026 hikes and the 10-year at 5.06%, stocks fell for a third straight session.</p>
+<p class="next">What&rsquo;s next: Markets price high odds of another quarter-point hike at the Jan. 26–27 meeting.</p>
+<div class="foot"><a class="srclink" href="https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html" target="_blank" rel="noopener">Yahoo Finance</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Ffinance.yahoo.com%2Fmarkets%2Flive%2Fstock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22The%20Fed%27s%20minutes%20point%20to%20more%20hikes%20in%202027%20%E2%80%94%20and%20markets%20believed%20them%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20explain%20what%20changed%20in%20the%20Fed%27s%20reaction%20function%20in%20late%202026%2C%20and%20what%20a%20hiking%20cycle%20into%202027%20means%20for%20equities%2C%20housing%20and%20the%20dollar." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<div class="grid">
+<article class="story">
+<div class="chip"><span class="sub" style="color:var(--business)">Business &amp; Markets</span><span class="badge">7/10</span></div>
+<h3>Chinese cars are banned from the US through at least 2042</h3>
+<p class="why"><strong>Why it matters:</strong> The Connected Vehicle Security Act, signed Wednesday, bars carmakers with 25% or more Chinese ownership — <a class="ent" style="--ec:var(--business)" href="https://claude.ai/new?q=What%20is%20BYD%2C%20how%20does%20its%20global%20scale%20compare%20with%20Tesla%20and%20Toyota%2C%20and%20what%20does%20losing%20the%20US%20market%20through%202042%20mean%20for%20its%20expansion%20strategy%3F" target="_blank" rel="noopener">BYD</a>, Geely, Nio — from the US market starting Friday, with the threshold tightening to 20% after 2029 and future presidents able to extend in five-year increments.</p>
+
+<div class="foot"><a class="srclink" href="https://www.ibtimes.co.uk/trump-signs-15-year-chinese-car-ban-that-future-us-administrations-could-extend-five-year-1842136" target="_blank" rel="noopener">IBTimes UK</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.ibtimes.co.uk%2Ftrump-signs-15-year-chinese-car-ban-that-future-us-administrations-could-extend-five-year-1842136%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Chinese%20cars%20are%20banned%20from%20the%20US%20through%20at%20least%202042%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20analyze%20who%20wins%20and%20loses%20from%20a%2015-year%20Chinese%20car%20ban%20%E2%80%94%20US%20automakers%2C%20consumers%2C%20Mexico%27s%20factories%20%E2%80%94%20and%20how%20China%20is%20likely%20to%20retaliate." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<article class="story">
+<div class="chip"><span class="sub" style="color:var(--business)">Business &amp; Markets</span><span class="badge">7/10</span></div>
+<h3>A 15% tariff on refined copper lands tomorrow — and doubles in 2028</h3>
+<p class="why"><strong>Why it matters:</strong> The proclamation, grounded in a <a class="ent" style="--ec:var(--business)" href="https://claude.ai/new?q=Explain%20Section%20232%20national-security%20tariffs%20%E2%80%94%20what%20the%20statute%20allows%2C%20how%20the%202027%20US%20copper%20tariff%20uses%20it%2C%20and%20what%20it%20means%20for%20manufacturers%20that%20import%20refined%20copper" target="_blank" rel="noopener">Section 232</a> national-security investigation opened in February 2025, sent London copper up as much as 9% in a day. Copper is the metal of grids, data centers and EVs — a tax on exactly the buildout Washington says it wants.</p>
+
+<div class="foot"><a class="srclink" href="https://www.thenationalnews.com/business/markets/2026/12/31/copper-surges-as-trump-imposes-15-tariff-and-signs-chinese-car-ban-into-law/" target="_blank" rel="noopener">The National</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.thenationalnews.com%2Fbusiness%2Fmarkets%2F2026%2F12%2F31%2Fcopper-surges-as-trump-imposes-15-tariff-and-signs-chinese-car-ban-into-law%2F%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22A%2015%25%20tariff%20on%20refined%20copper%20lands%20tomorrow%20%E2%80%94%20and%20doubles%20in%202028%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20trace%20where%20US%20refined%20copper%20actually%20comes%20from%2C%20how%20a%2015%25-then-30%25%20tariff%20reprices%20data-center%20and%20grid%20buildouts%2C%20and%20who%20captures%20the%20rent." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<article class="story">
+<div class="chip"><span class="sub" style="color:var(--business)">Business &amp; Markets</span><span class="badge">7/10</span></div>
+<h3>Oil books its biggest annual gain since 2021 after its wildest year on record</h3>
+<p class="why"><strong>Why it matters:</strong> Brent&#x27;s 64% March surge — after February&#x27;s US-Israeli strikes led Tehran to effectively close the <a class="ent" style="--ec:var(--business)" href="https://claude.ai/new?q=Explain%20the%20Strait%20of%20Hormuz%20%E2%80%94%20how%20much%20oil%20transits%20it%2C%20what%20happened%20when%20Iran%20effectively%20closed%20it%20in%202026%2C%20and%20what%20tools%20the%20US%20Navy%20has%20to%20keep%20it%20open" target="_blank" rel="noopener">Strait of Hormuz</a> — was the biggest monthly move since LSEG records began in 1988. Even after Wednesday&#x27;s inventory-driven slide to $87.03, Brent ended the year up roughly 43%.</p>
+
+<div class="foot"><a class="srclink" href="https://oilprice.com/Energy/Crude-Oil/Oils-Wildest-Trading-Days-of-2026.html" target="_blank" rel="noopener">Oilprice.com</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Foilprice.com%2FEnergy%2FCrude-Oil%2FOils-Wildest-Trading-Days-of-2026.html%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Oil%20books%20its%20biggest%20annual%20gain%20since%202021%20after%20its%20wildest%20year%20on%20record%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20reconstruct%20the%202026%20oil%20market%20%E2%80%94%20the%20February%20strikes%2C%20the%20Hormuz%20closure%2C%20the%2064%25%20March%20move%20%E2%80%94%20and%20lay%20out%20the%20base%2C%20bull%20and%20bear%20cases%20for%20Brent%20in%202027." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+</div>
+</section>
+<section id="tech"><h2 style="color:var(--tech);border-color:var(--tech)">Tech &amp; AI</h2>
+<article class="story lead">
+<div class="chip"><span class="sub" style="color:var(--tech)">Tech &amp; AI</span><span class="badge">8/10</span></div>
+<h3>An AI-era crime wave hands cybersecurity stocks a $61 billion day</h3>
+<p class="why"><strong>Why it matters:</strong> Alphabet says an attacker used one compromised employee credential to steal code from two <a class="ent" style="--ec:var(--tech)" href="https://claude.ai/new?q=What%20is%20known%20about%20the%20December%202026%20theft%20of%20source%20code%20from%20two%20of%20Google%27s%20Gemini%20models%2C%20how%20the%20FBI%20investigation%20is%20proceeding%2C%20and%20what%20it%20means%20for%20how%20AI%20labs%20protect%20model%20weights%20and%20code%3F" target="_blank" rel="noopener">Gemini</a> models, and the Financial Times reports the FBI is investigating. Eight security firms — <a class="ent" style="--ec:var(--tech)" href="https://claude.ai/new?q=Why%20did%20CrowdStrike%20approach%20a%2052-week%20high%20in%20December%202026%2C%20and%20is%20the%20market%27s%20bet%20that%20AI-driven%20attacks%20are%20a%20durable%20tailwind%20for%20security%20vendors%20justified%3F" target="_blank" rel="noopener">CrowdStrike</a> up ~4% among them — added about $61 billion in market value in a single session.</p>
+
+<div class="foot"><a class="srclink" href="https://www.benzinga.com/markets/equities/26/12/64512392/stock-market-today-cyber-stocks-add-61-billion-dow-falls" target="_blank" rel="noopener">Benzinga</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.benzinga.com%2Fmarkets%2Fequities%2F26%2F12%2F64512392%2Fstock-market-today-cyber-stocks-add-61-billion-dow-falls%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22An%20AI-era%20crime%20wave%20hands%20cybersecurity%20stocks%20a%20%2461%20billion%20day%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20assess%20whether%20the%20AI-attack%20wave%20makes%20cybersecurity%20a%20structural%20overweight%20for%202027%2C%20or%20whether%20the%20%2461%20billion%20one-day%20re-rating%20is%20fear%20buying." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<div class="grid">
+<article class="story">
+<div class="chip"><span class="sub" style="color:var(--tech)">Tech &amp; AI</span><span class="badge">8/10</span></div>
+<h3>A unanimous House sends the AI chip export crackdown to Trump&#x27;s desk</h3>
+<p class="why"><strong>Why it matters:</strong> The <a class="ent" style="--ec:var(--tech)" href="https://claude.ai/new?q=Explain%20the%20Export%20Controls%20Modernization%20Act%20of%202026%20%E2%80%94%20what%20it%20bans%20%28Blackwell-class%20exports%2C%20remote%20access%2C%20tooling%29%2C%20how%20it%20differs%20from%20existing%20BIS%20rules%2C%20and%20why%20both%20parties%20backed%20it%20unanimously" target="_blank" rel="noopener">Export Controls Modernization Act</a> writes Blackwell-class export bans, remote-access rules and equipment controls into statute with veto-proof majorities. Nvidia — down about 24% in 2026, the worst of the Magnificent Seven — slid 2.5% to $136.67 as traders weighed a January start.</p>
+<p class="next">What&rsquo;s next: Trump hasn&#x27;t said whether he&#x27;ll sign; with veto-proof majorities, a veto would be largely symbolic.</p>
+<div class="foot"><a class="srclink" href="https://www.nbcnews.com/business/markets/export-controls-nvidia-asml-trump-stocks-rcna615947" target="_blank" rel="noopener">NBC News</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.nbcnews.com%2Fbusiness%2Fmarkets%2Fexport-controls-nvidia-asml-trump-stocks-rcna615947%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22A%20unanimous%20House%20sends%20the%20AI%20chip%20export%20crackdown%20to%20Trump%27s%20desk%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20analyze%20how%20codifying%20chip%20export%20controls%20into%20statute%20changes%20the%20game%20versus%20executive-branch%20rules%2C%20and%20what%20it%20does%20to%20Nvidia%27s%20China%20strategy%20in%202027." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<article class="story">
+<div class="chip"><span class="sub" style="color:var(--tech)">Tech &amp; AI</span><span class="badge">7/10</span></div>
+<h3>Ivanti pulls its cloud ITSM offline after an AI-assisted tenant breach</h3>
+<p class="why"><strong>Why it matters:</strong> Starting Dec. 17, attackers used stolen integration credentials to mint their own client secrets and certificates inside customers&#x27; Microsoft tenants — persistence that survives a password reset. Microsoft links the operation to a suspected <a class="ent" style="--ec:var(--tech)" href="https://claude.ai/new?q=Explain%20how%20AI%20assistance%20changes%20intrusion%20campaigns%20in%20practice%20%E2%80%94%20speed%2C%20phishing%20quality%2C%20persistence%20techniques%20like%20attacker-created%20client%20secrets%20%E2%80%94%20and%20how%20defenders%20detect%20machine-paced%20attacks" target="_blank" rel="noopener">AI-assisted campaign</a>.</p>
+
+<div class="foot"><a class="srclink" href="https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html" target="_blank" rel="noopener">The Hacker News</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Frecap-wechat-0-click-microsoft-365.html%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Ivanti%20pulls%20its%20cloud%20ITSM%20offline%20after%20an%20AI-assisted%20tenant%20breach%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20explain%20the%20attacker%20technique%20of%20creating%20new%20client%20secrets%20and%20certificates%20on%20compromised%20app%20registrations%2C%20and%20what%20tenant%20admins%20should%20audit%20this%20week." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<article class="story">
+<div class="chip"><span class="sub" style="color:var(--tech)">Tech &amp; AI</span><span class="badge">6/10</span></div>
+<h3>Microsoft&#x27;s AI chief predicts a &#x27;serious loss of control&#x27; incident in 2027</h3>
+<p class="why"><strong>Why it matters:</strong> In a 15-point forecast posted Monday, <a class="ent" style="--ec:var(--tech)" href="https://claude.ai/new?q=Profile%20Mustafa%20Suleyman%20%E2%80%94%20his%20path%20from%20DeepMind%20to%20Inflection%20to%20running%20Microsoft%20AI%2C%20and%20how%20his%20public%20risk%20warnings%20square%20with%20Microsoft%27s%20commercial%20AI%20push" target="_blank" rel="noopener">Mustafa Suleyman</a> predicts an AI cyberattack on critical infrastructure, agents getting &#x27;a foothold inside a data center,&#x27; and the first use of the US–China AI incident hotline — from the executive running Microsoft&#x27;s consumer AI, not a critic on the sidelines.</p>
+
+<div class="foot"><a class="srclink" href="https://www.ibtimes.co.uk/microsoft-ai-chief-predicts-human-level-skills-2027-1839568" target="_blank" rel="noopener">IBTimes UK</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.ibtimes.co.uk%2Fmicrosoft-ai-chief-predicts-human-level-skills-2027-1839568%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Microsoft%27s%20AI%20chief%20predicts%20a%20%27serious%20loss%20of%20control%27%20incident%20in%202027%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20evaluate%20which%20of%20Suleyman%27s%2015%20predictions%20for%202027%20are%20plausible%20given%20the%20December%202026%20wave%20of%20AI-assisted%20attacks%2C%20and%20which%20look%20like%20marketing." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+</div>
+</section>
+<section id="science"><h2 style="color:var(--science);border-color:var(--science)">Science &amp; Space</h2>
+<article class="story lead">
+<div class="chip"><span class="sub" style="color:var(--science)">Science &amp; Space</span><span class="badge">7/10</span></div>
+<h3>Five Denisovan fossils — including the first forearm bone — identified in a Yunnan cave</h3>
+<p class="why"><strong>Why it matters:</strong> From more than 60,000 bone fragments at Bianfu Cave, protein analysis by <a class="ent" style="--ec:var(--science)" href="https://claude.ai/new?q=Profile%20Qiaomei%20Fu%20%E2%80%94%20the%20Chinese%20Academy%20of%20Sciences%20paleogeneticist%20behind%20the%20Bianfu%20Cave%20Denisovan%20identifications%20%E2%80%94%20and%20how%20proteomics%20is%20rewriting%20the%20Denisovan%20map" target="_blank" rel="noopener">Qiaomei Fu</a>&#x27;s team confirmed five Denisovan specimens dated to roughly 134,000–167,000 years ago, making it the richest <a class="ent" style="--ec:var(--science)" href="https://claude.ai/new?q=Explain%20the%20Denisovans%20%E2%80%94%20what%20we%20know%20about%20this%20extinct%20human%20lineage%2C%20why%20their%20fossils%20are%20so%20rare%2C%20and%20what%20a%20first%20forearm%20bone%20adds%20to%20the%20picture" target="_blank" rel="noopener">Denisovan</a> site outside Siberia&#x27;s Denisova Cave.</p>
+
+<div class="foot"><a class="srclink" href="https://www.sciencedaily.com/releases/2026/12/261220235624.htm" target="_blank" rel="noopener">ScienceDaily</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F12%2F261220235624.htm%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Five%20Denisovan%20fossils%20%E2%80%94%20including%20the%20first%20forearm%20bone%20%E2%80%94%20identified%20in%20a%20Yunnan%20cave%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20explain%20how%20collagen-protein%20screening%20identifies%20species%20from%20bone%20fragments%2C%20and%20what%20the%20Bianfu%20radius%20reveals%20about%20Denisovan%20anatomy%20that%20teeth%20and%20jaws%20could%20not." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<div class="grid">
+<article class="story">
+<div class="chip"><span class="sub" style="color:var(--science)">Science &amp; Space</span><span class="badge">7/10</span></div>
+<h3>The most chemically pristine galaxy ever seen shouldn&#x27;t exist this late</h3>
+<p class="why"><strong>Why it matters:</strong> UMP-DLA-1, observed with Gemini South and published in Nature on Dec. 16, is almost pure Big-Bang hydrogen and helium 1.1 billion years after the Big Bang — an era when galaxies were expected to be enriched by earlier stars. Lead author Sarah Bosman says a galaxy this clean &#x27;wasn&#x27;t expected to exist at this epoch.&#x27;</p>
+
+<div class="foot"><a class="srclink" href="https://www.eurekalert.org/news-releases/1156074" target="_blank" rel="noopener">EurekAlert</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.eurekalert.org%2Fnews-releases%2F1156074%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22The%20most%20chemically%20pristine%20galaxy%20ever%20seen%20shouldn%27t%20exist%20this%20late%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20explain%20what%20an%20ultra-metal-poor%20damped%20Lyman-alpha%20system%20is%2C%20how%20UMP-DLA-1%20was%20measured%2C%20and%20whether%20it%20could%20preserve%20chemistry%20from%20the%20universe%27s%20first%20stars." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<article class="story">
+<div class="chip"><span class="sub" style="color:var(--science)">Science &amp; Space</span><span class="badge">6/10</span></div>
+<h3>Chemists catch &#x27;forever chemicals&#x27; mid-destruction for the first time</h3>
+<p class="why"><strong>Why it matters:</strong> NJIT and University of Missouri researchers detected the fleeting intermediates <a class="ent" style="--ec:var(--science)" href="https://claude.ai/new?q=Explain%20PFAS%20%27forever%20chemicals%27%20%E2%80%94%20why%20carbon-fluorine%20bonds%20resist%20breakdown%2C%20where%20human%20exposure%20comes%20from%2C%20and%20the%20current%20state%20of%20destruction%20technologies" target="_blank" rel="noopener">PFAS</a> form under extreme heat, mapping how carbon–carbon, carbon–fluorine and carbon–sulfur bonds actually break. The caveat: this is mechanism, not yet a cleanup technology — and where all the fluorine ends up remains unsolved.</p>
+
+<div class="foot"><a class="srclink" href="https://www.wateronline.com/doc/new-research-uncovers-hidden-steps-in-breaking-down-forever-chemicals-0001" target="_blank" rel="noopener">Water Online</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.wateronline.com%2Fdoc%2Fnew-research-uncovers-hidden-steps-in-breaking-down-forever-chemicals-0001%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Chemists%20catch%20%27forever%20chemicals%27%20mid-destruction%20for%20the%20first%20time%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20explain%20why%20knowing%20PFAS%20breakdown%20intermediates%20matters%20for%20incinerator%20design%20and%20regulation%2C%20and%20what%20%27complete%20destruction%27%20would%20require%20to%20verify." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+</div>
+</section>
+<section id="anthropic"><h2 style="color:var(--anthropic);border-color:var(--anthropic)">Anthropic</h2>
+<article class="story lead">
+<div class="chip"><span class="sub" style="color:var(--anthropic)">Anthropic</span><span class="badge">8/10</span></div>
+<h3>NYT: SpaceX engineers secretly used Claude to improve Grok for over a year</h3>
+<p class="why"><strong>Why it matters:</strong> Hundreds of workers reportedly compared Claude&#x27;s answers with Grok&#x27;s and fed them into training — a practice known as <a class="ent" style="--ec:var(--anthropic)" href="https://claude.ai/new?q=Explain%20model%20distillation%20%E2%80%94%20training%20one%20AI%20model%20on%20another%27s%20outputs%2C%20why%20frontier%20labs%20ban%20it%20in%20their%20terms%2C%20and%20how%20it%20can%20be%20detected" target="_blank" rel="noopener">distillation</a> — until Anthropic complained in November. Access was cut, Grok&#x27;s trainers stayed permanently banned, and Anthropic won the right to audit SpaceX&#x27;s usage; Musk called the report &#x27;half-truths&#x27; while confirming a long-term Tesla–Anthropic deal.</p>
+
+<div class="foot"><a class="srclink" href="https://finance.yahoo.com/technology/article/spacex-stopped-using-anthropics-ai-to-train-grok-after-getting-caught-nyt-reports-164029343.html" target="_blank" rel="noopener">Fortune via Yahoo Finance</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Ffinance.yahoo.com%2Ftechnology%2Farticle%2Fspacex-stopped-using-anthropics-ai-to-train-grok-after-getting-caught-nyt-reports-164029343.html%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22NYT%3A%20SpaceX%20engineers%20secretly%20used%20Claude%20to%20improve%20Grok%20for%20over%20a%20year%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20assess%20the%20competitive%20and%20legal%20stakes%20when%20one%20AI%20lab%20distills%20from%20another%20%E2%80%94%20contract%20claims%2C%20copyright%20questions%2C%20and%20what%20Anthropic%27s%20new%20audit%20rights%20actually%20give%20it." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<div class="grid">
+<article class="story">
+<div class="chip"><span class="sub" style="color:var(--anthropic)">Anthropic</span><span class="badge">7/10</span></div>
+<h3>Anthropic says it blocked break-in attempts around the Gemini code theft</h3>
+<p class="why"><strong>Why it matters:</strong> The company detected and stopped intrusion attempts in the same window as Google&#x27;s breach and found no impact on its code, data or models, Reuters reports. Dario Amodei says security is the top priority heading into 2027 — frontier <a class="ent" style="--ec:var(--anthropic)" href="https://claude.ai/new?q=Why%20are%20frontier%20AI%20model%20weights%20a%20nation-state%20espionage%20target%2C%20what%20would%20an%20attacker%20do%20with%20stolen%20weights%2C%20and%20how%20do%20labs%20defend%20them%3F" target="_blank" rel="noopener">model weights</a> are now nation-state targets.</p>
+
+<div class="foot"><a class="srclink" href="https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html" target="_blank" rel="noopener">The Hacker News</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fanthropic-also-faced-cyberattack.html%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Anthropic%20says%20it%20blocked%20break-in%20attempts%20around%20the%20Gemini%20code%20theft%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20compare%20the%20Anthropic%20and%20Google%20incidents%20%E2%80%94%20attack%20vectors%2C%20what%20was%20and%20wasn%27t%20taken%20%E2%80%94%20and%20what%20they%20say%20about%20securing%20AI%20labs%20against%20credential-based%20intrusions." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<article class="story">
+<div class="chip"><span class="sub" style="color:var(--anthropic)">Anthropic</span><span class="badge">7/10</span></div>
+<h3>Anthropic kills its hidden &#x27;Umber Finch&#x27; device-scanning tool after a backlash</h3>
+<p class="why"><strong>Why it matters:</strong> The fraud-prevention test silently collected hardware specs, security settings and VPN status from under 10% of consumer desktop users between Dec. 15–27, with no opt-out — a form of <a class="ent" style="--ec:var(--anthropic)" href="https://claude.ai/new?q=Explain%20device%20fingerprinting%20%E2%80%94%20what%20a%20desktop%20app%20can%20read%20about%20a%20computer%2C%20legitimate%20anti-fraud%20uses%2C%20and%20where%20GDPR%20and%20US%20privacy%20law%20draw%20the%20line%20on%20silent%20collection" target="_blank" rel="noopener">device fingerprinting</a>. Cancellations and spyware accusations followed; Anthropic says the code was &#x27;broader than necessary,&#x27; is deleting the data, and it&#x27;s the second hidden-code episode of 2026.</p>
+
+<div class="foot"><a class="srclink" href="https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool" target="_blank" rel="noopener">Axios</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.axios.com%2F2026%2F12%2F29%2Fanthropic-backlash-claude-secret-tracking-tool%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Anthropic%20kills%20its%20hidden%20%27Umber%20Finch%27%20device-scanning%20tool%20after%20a%20backlash%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20weigh%20anti-fraud%20telemetry%20against%20user%20consent%3A%20what%20did%20Umber%20Finch%20collect%2C%20what%20should%20Anthropic%20have%20disclosed%2C%20and%20what%20does%20GDPR%20say%20about%20tests%20like%20this%3F" target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+</div>
+</section>
+<section id="sports">
+<h2 style="color:var(--muted);border-color:var(--border)">Your teams</h2>
+<article class="story">
+<div class="chip"><span class="sub" style="color:#AA0000">49ers</span><span class="badge">8/10</span></div>
+<h3>The No. 1 seed comes down to Sunday against the Eagles</h3>
+<p class="why"><strong>Why it matters:</strong> At 13-2 the 49ers hold the NFC&#x27;s top spot, and NFL.com puts their chance at the conference&#x27;s only first-round bye at 84%. Win at home Sunday against Philadelphia and the January road to the Super Bowl runs through Santa Clara.</p>
+<div class="foot"><a class="srclink" href="https://www.nfl.com/news/nfl-postseason-probabilities-how-week-17-can-impact-afc-nfc-playoff-pictures" target="_blank" rel="noopener">NFL.com</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.nfl.com%2Fnews%2Fnfl-postseason-probabilities-how-week-17-can-impact-afc-nfc-playoff-pictures%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22The%20No.%201%20seed%20comes%20down%20to%20Sunday%20against%20the%20Eagles%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20lay%20out%20the%2049ers%27%20Week%2017%E2%80%9318%20seeding%20scenarios%20against%20Chicago%27s%2C%20and%20how%20a%20first-round%20bye%20changes%20their%20Super%20Bowl%20odds." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<article class="story">
+<div class="chip"><span class="sub" style="color:#1D428A">Warriors</span><span class="badge">7/10</span></div>
+<h3>Podziemski carries a shorthanded win; Anthony Davis debuts Saturday</h3>
+<p class="why"><strong>Why it matters:</strong> With Stephen Curry sitting a second straight game (knee bone bruise), Brandin Podziemski&#x27;s 26 points and Brandon Williams&#x27; late three-point play edged Houston 106-105 and got Golden State back to .500 at 17-17. Steve Kerr expects Anthony Davis to make his Warriors debut Saturday against Brooklyn.</p>
+<div class="foot"><a class="srclink" href="https://www.espn.com/nba/recap?gameId=401910225" target="_blank" rel="noopener">ESPN</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.espn.com%2Fnba%2Frecap%3FgameId%3D401910225%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Podziemski%20carries%20a%20shorthanded%20win%3B%20Anthony%20Davis%20debuts%20Saturday%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20analyze%20how%20Anthony%20Davis%20fits%20the%20Warriors%27%20roster%20%E2%80%94%20lineups%20with%20and%20without%20Curry%2C%20and%20whether%2017-17%20is%20salvageable%20in%20the%20West." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<article class="story">
+<div class="chip"><span class="sub" style="color:#006D75">Sharks</span><span class="badge">7/10</span></div>
+<h3>Celebrini&#x27;s record streak reaches 16 — but Calgary ends the win streak</h3>
+<p class="why"><strong>Why it matters:</strong> Macklin Celebrini stretched his franchise-record point streak to 16 games (7 goals, 20 assists) even as the Sharks&#x27; seven-game win streak ended 5-1 in Calgary on Tuesday. At 21-19-3, San Jose is in a playoff race nobody penciled in this fall.</p>
+<div class="foot"><a class="srclink" href="https://nhl.com/news/san-jose-sharks-calgary-flames-game-recap-december-29-2026" target="_blank" rel="noopener">NHL.com</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fnhl.com%2Fnews%2Fsan-jose-sharks-calgary-flames-game-recap-december-29-2026%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Celebrini%27s%20record%20streak%20reaches%2016%20%E2%80%94%20but%20Calgary%20ends%20the%20win%20streak%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20put%20Macklin%20Celebrini%27s%2016-game%20point%20streak%20in%20context%20%E2%80%94%20the%20Sharks%20record%20he%20broke%2C%20comparable%20streaks%20by%2020-year-olds%2C%20and%20San%20Jose%27s%20playoff%20math." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<article class="story">
+<div class="chip"><span class="sub" style="color:#F4793E">Giants</span><span class="badge">6/10</span></div>
+<h3>Lockout freezes a roster that&#x27;s still two arms short</h3>
+<p class="why"><strong>Why it matters:</strong> With MLB&#x27;s lockout on, the Giants&#x27; winter so far is Kenley Jansen plus an arbitration deal for Camilo Doval — while four young starters recover from Tommy John surgery and only Logan Webb and Landen Roupp are rotation locks. Buster Posey has said at least one starter is coming once business resumes.</p>
+<div class="foot"><a class="srclink" href="https://www.si.com/mlb/giants/onsi/grading-san-francisco-giants-offseason-so-far-with-mlb-lockout-officially-underway" target="_blank" rel="noopener">Sports Illustrated</a><a class="gd" href="https://claude.ai/new?q=Read%20this%20article%3A%20https%3A%2F%2Fwww.si.com%2Fmlb%2Fgiants%2Fonsi%2Fgrading-san-francisco-giants-offseason-so-far-with-mlb-lockout-officially-underway%20%E2%80%94%20if%20the%20URL%20is%20unavailable%2C%20search%20for%20%22Lockout%20freezes%20a%20roster%20that%27s%20still%20two%20arms%20short%22%20and%20find%20the%20original%20reporting%20%E2%80%94%20then%20evaluate%20the%20Giants%27%20post-lockout%20options%20%E2%80%94%20which%20starters%20and%20left-handed%20relievers%20fit%2C%20and%20whether%20trading%20from%20the%20infield%20surplus%20makes%20sense." target="_blank" rel="noopener">Go deeper &rarr;</a></div>
+</article>
+<div class="scoreboard">
+<div class="lgrow"><div class="lglabel">NBA <span class="lgctx">Game ~33 of 82</span></div><div class="cards"><div class="card mine" style="border-left:3px solid #1D428A"><div class="ln"><span>GSW</span><span class="up">106</span></div><div class="ln"><span>HOU</span><span class="mut">105</span></div><div class="st">Final</div></div><div class="card"><div class="ln"><span>TOR</span><span class="up">113</span></div><div class="ln"><span>WAS</span><span class="mut">100</span></div><div class="st">Final</div></div><div class="card"><div class="ln"><span>DET</span><span class="up">115</span></div><div class="ln"><span>NOP</span><span class="mut">97</span></div><div class="st">Final</div></div><div class="card"><div class="ln"><span>BOS</span><span class="up">115</span></div><div class="ln"><span>CHI</span><span class="mut">100</span></div><div class="st">Final</div></div><div class="card"><div class="ln"><span>NYK</span><span class="up">115</span></div><div class="ln"><span>UTA</span><span class="mut">111</span></div><div class="st">Final</div></div><div class="card"><div class="ln"><span>PHX</span><span class="up">123</span></div><div class="ln"><span>PHI</span><span class="mut">117</span></div><div class="st">Final</div></div><div class="card"><div class="ln"><span>SAS @ CHA</span></div><div class="st">10:00am PT</div></div><div class="card"><div class="ln"><span>DEN @ MIN</span></div><div class="st">1:00pm PT</div></div><div class="card"><div class="ln"><span>LAL @ NOP</span></div><div class="st">5:00pm PT</div></div><div class="card"><div class="ln"><span>NYK @ PHX</span></div><div class="st">6:00pm PT</div></div></div></div>
+<div class="lgrow"><div class="lglabel">NHL <span class="lgctx">Winter Classic tonight</span></div><div class="cards"><div class="card"><div class="ln"><span>EDM</span><span class="up">4</span></div><div class="ln"><span>BOS</span><span class="mut">1</span></div><div class="st">Final</div></div><div class="card"><div class="ln"><span>VAN</span><span class="up">3</span></div><div class="ln"><span>SEA</span><span class="mut">1</span></div><div class="st">Final</div></div><div class="card"><div class="ln"><span>LAK</span><span class="up">3</span></div><div class="ln"><span>TOR</span><span class="mut">2</span></div><div class="st">Final</div></div><div class="card"><div class="ln"><span>WSH</span><span class="up">4</span></div><div class="ln"><span>NYI</span><span class="mut">2</span></div><div class="st">Final</div></div><div class="card"><div class="ln"><span>FLA</span><span class="up">4</span></div><div class="ln"><span>BUF</span><span class="mut">3</span></div><div class="st">Final</div></div><div class="card"><div class="ln"><span>COL @ UTA · Winter Classic</span></div><div class="st">3:00pm PT</div></div><div class="card"><div class="ln"><span>MTL @ TBL</span></div><div class="st">11:00am PT</div></div><div class="card"><div class="ln"><span>PIT @ OTT</span></div><div class="st">11:00am PT</div></div><div class="card"><div class="ln"><span>NYR @ DAL</span></div><div class="st">6:00pm PT</div></div></div></div>
+</div>
+</section>
+<div class="ending">
+<h2>That&rsquo;s your briefing. You&rsquo;re caught up.</h2>
+<p>18 stories across 5 beats, plus your teams — every link opens a deeper dive.</p>
+<p>Happy New Year. <a href="archive/">Browse the archive &rarr;</a></p>
+</div>
+<details><summary>Sources (22)</summary><ul>
+<li>Trump is weighing a new round of strikes on Iran, oil spikes on the year&#x27;s final… — <a href="https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran" target="_blank" rel="noopener">Al Jazeera</a> — Reuters-datelined accounts corroborated across Al Jazeera, oilprice.com, Arab News and Business Day; Bloomberg carried the NYT report.</li>
+<li>Russia and Ukraine swap 1,400 prisoners as a 48-hour New Year truce takes hold — <a href="https://www.cbsnews.com/news/ukraine-russia-prisoner-of-war-exchange-deadly-strikes-ahead-of-truce/" target="_blank" rel="noopener">CBS News</a> — Corroborated by Reuters (via US News), CBS News and The Hill; truce timing consistent across outlets.</li>
+<li>Trump tells Congress the Havana strikes were &#x27;limited, measured, planned&#x27; — <a href="https://www.pbs.org/newshour/politics/trump-calls-cuba-strikes-limited-measured-planned-in-formal-notification-to-congress" target="_blank" rel="noopener">PBS NewsHour</a> — Corroborated by NBC News, The Hill and Washington Post coverage of the same letter; UN reaction via UNSC emergency-meeting reports.</li>
+<li>34 men kidnapped from a church in Mozambique found beheaded — <a href="https://www.cbsnews.com/news/men-beheaded-kidnapped-catholic-church-mozambique/" target="_blank" rel="noopener">CBS News</a> — Victim counts consistent across CBS News, EWTN and Aid to the Church in Need (the primary aid-group source); IS claim not independently verified, stated as such.</li>
+<li>The Fed&#x27;s minutes point to more hikes in 2027 — and markets believed them — <a href="https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html" target="_blank" rel="noopener">Yahoo Finance</a> — Minutes language and closing levels corroborated across Yahoo Finance, Kiplinger and multiple market recaps.</li>
+<li>Chinese cars are banned from the US through at least 2042 — <a href="https://www.ibtimes.co.uk/trump-signs-15-year-chinese-car-ban-that-future-us-administrations-could-extend-five-year-1842136" target="_blank" rel="noopener">IBTimes UK</a> — Signing and terms corroborated by Bloomberg (carrying Reuters), The National and IBTimes UK; ownership thresholds consistent across accounts.</li>
+<li>A 15% tariff on refined copper lands tomorrow — and doubles in 2028 — <a href="https://www.thenationalnews.com/business/markets/2026/12/31/copper-surges-as-trump-imposes-15-tariff-and-signs-chinese-car-ban-into-law/" target="_blank" rel="noopener">The National</a> — Tariff schedule (15% Jan 1, 30% in 2028) and the 9% LME move corroborated across The National and Time News.</li>
+<li>Oil books its biggest annual gain since 2021 after its wildest year on record — <a href="https://oilprice.com/Energy/Crude-Oil/Oils-Wildest-Trading-Days-of-2026.html" target="_blank" rel="noopener">Oilprice.com</a> — March record and yearly arc per oilprice.com retrospective; ~43%/33% annual gains per Reuters figures carried by Nation Thailand (sources range 40–47%, noted honestly).</li>
+<li>An AI-era crime wave hands cybersecurity stocks a $61 billion day — <a href="https://www.benzinga.com/markets/equities/26/12/64512392/stock-market-today-cyber-stocks-add-61-billion-dow-falls" target="_blank" rel="noopener">Benzinga</a> — Rally and $61B figure corroborated by Benzinga, Investing.com and Yahoo Finance; Gemini theft details via Investing.com account of Alphabet&#x27;s disclosure.</li>
+<li>A unanimous House sends the AI chip export crackdown to Trump&#x27;s desk — <a href="https://www.nbcnews.com/business/markets/export-controls-nvidia-asml-trump-stocks-rcna615947" target="_blank" rel="noopener">NBC News</a> — House passage and market reaction corroborated by NBC News and Yahoo Finance; Nvidia close of $136.67 (−2.46%) per market recaps.</li>
+<li>Ivanti pulls its cloud ITSM offline after an AI-assisted tenant breach — <a href="https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html" target="_blank" rel="noopener">The Hacker News</a> — From The Hacker News weekly recap (its own reporting roundup); timeline (Dec 17 start, service taken offline, Microsoft attribution) internally consistent.</li>
+<li>Microsoft&#x27;s AI chief predicts a &#x27;serious loss of control&#x27; incident in 2027 — <a href="https://www.ibtimes.co.uk/microsoft-ai-chief-predicts-human-level-skills-2027-1839568" target="_blank" rel="noopener">IBTimes UK</a> — The 15-prediction essay (posted to X, Dec 29) summarized consistently by IBTimes UK, Anadolu Agency and InvenGlobal.</li>
+<li>Five Denisovan fossils — including the first forearm bone — identified in a Yunn… — <a href="https://www.sciencedaily.com/releases/2026/12/261220235624.htm" target="_blank" rel="noopener">ScienceDaily</a> — Study in Nature; corroborated by National Geographic, Phys.org and CAS/Xinhua releases. Some coverage dates to September 2026; the ScienceDaily release is dated Dec 20.</li>
+<li>The most chemically pristine galaxy ever seen shouldn&#x27;t exist this late — <a href="https://www.eurekalert.org/news-releases/1156074" target="_blank" rel="noopener">EurekAlert</a> — Institutional release; corroborated by Popular Science, Nautilus and Sci.News; Nature publication date consistent across accounts.</li>
+<li>Chemists catch &#x27;forever chemicals&#x27; mid-destruction for the first time — <a href="https://www.wateronline.com/doc/new-research-uncovers-hidden-steps-in-breaking-down-forever-chemicals-0001" target="_blank" rel="noopener">Water Online</a> — Dec 16 report corroborated by Interesting Engineering; both stress the mechanism-not-remediation caveat, which the story preserves.</li>
+<li>NYT: SpaceX engineers secretly used Claude to improve Grok for over a year — <a href="https://finance.yahoo.com/technology/article/spacex-stopped-using-anthropics-ai-to-train-grok-after-getting-caught-nyt-reports-164029343.html" target="_blank" rel="noopener">Fortune via Yahoo Finance</a> — NYT original reporting (Dec 30); corroborated across Fortune/Yahoo, SiliconANGLE and Decrypt, including Musk&#x27;s response and the ~3% SpaceX share drop.</li>
+<li>Anthropic says it blocked break-in attempts around the Gemini code theft — <a href="https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html" target="_blank" rel="noopener">The Hacker News</a> — The Hacker News report citing Reuters (Dec 31); consistent with the Investing.com account of the sector-wide alarm.</li>
+<li>Anthropic kills its hidden &#x27;Umber Finch&#x27; device-scanning tool after a backlash — <a href="https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool" target="_blank" rel="noopener">Axios</a> — Axios did original technical verification; corroborated by Bloomberg and Forbes Australia. Included on the same standards as any other beat — this one is unflattering.</li>
+<li>The No. 1 seed comes down to Sunday against the Eagles — <a href="https://www.nfl.com/news/nfl-postseason-probabilities-how-week-17-can-impact-afc-nfc-playoff-pictures" target="_blank" rel="noopener">NFL.com</a> — Record and 84% bye probability per NFL.com; clinch-scenario details vary across outlets, so the story states the probability rather than a clinch claim.</li>
+<li>Podziemski carries a shorthanded win; Anthony Davis debuts Saturday — <a href="https://www.espn.com/nba/recap?gameId=401910225" target="_blank" rel="noopener">ESPN</a> — Score, Podziemski/Williams details and Davis timeline per ESPN recap, corroborated by NBA.com and Bleacher Report.</li>
+<li>Celebrini&#x27;s record streak reaches 16 — but Calgary ends the win streak — <a href="https://nhl.com/news/san-jose-sharks-calgary-flames-game-recap-december-29-2026" target="_blank" rel="noopener">NHL.com</a> — Streak, record and loss details from NHL.com recaps (Dec 26, 28, 29), corroborated by AP via ABC News and San Jose Hockey Now.</li>
+<li>Lockout freezes a roster that&#x27;s still two arms short — <a href="https://www.si.com/mlb/giants/onsi/grading-san-francisco-giants-offseason-so-far-with-mlb-lockout-officially-underway" target="_blank" rel="noopener">Sports Illustrated</a> — Offseason moves and rotation situation per SI and MLB.com reporting summarized in search results; lockout status consistent across outlets.</li>
+</ul></details>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+(function(){
+  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  // default to dark (page default); light only when explicitly preferred light
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) dark = false; else dark = true;
+  var tick = dark ? '#9aa0a6' : '#666666';
+  var grid = dark ? '#2a2f3a' : '#e3e3de';
+  var line1 = dark ? '#7aa2f7' : '#2b5fc7';
+  var line2 = dark ? '#d4a27f' : '#a06a3c';
+  var up = dark ? '#9ece6a' : '#3f7d20';
+  var down = dark ? '#f7768e' : '#c4304f';
+  function fallback(id, text){
+    var el = document.getElementById(id);
+    if (el){ var p = document.createElement('p'); p.className='anno'; p.textContent = text; el.replaceWith(p); }
+  }
+  if (typeof Chart === 'undefined'){
+    fallback('spChart','S&P 500 closes Dec 23\u201330: 7,378 \u2192 7,431 \u2192 7,419 \u2192 7,393 \u2192 7,331 (\u22120.6% over five sessions).');
+    fallback('brentChart','Brent settlements Dec 23\u201330: $90.65 \u2192 $90.80 \u2192 $90.15 \u2192 $89.37 \u2192 $87.03.');
+    fallback('cotdChart','2026 scoreboard: Brent +43%, WTI +33%, Nvidia \u221224%, Bitcoin \u221244%.');
+    return;
+  }
+  var common = {
+    responsive:true, plugins:{legend:{display:false}},
+    scales:{ x:{ticks:{color:tick,font:{size:11}},grid:{color:grid}},
+             y:{ticks:{color:tick,font:{size:11}},grid:{color:grid}} }
+  };
+  new Chart(document.getElementById('spChart'), {type:'line',
+    data:{labels:["Dec 23", "Dec 24", "Dec 28", "Dec 29", "Dec 30"],datasets:[{data:[7378.44, 7430.93, 7418.97, 7393.4, 7331.44],borderColor:line1,backgroundColor:'transparent',pointRadius:2.5,pointBackgroundColor:line1,tension:0}]},
+    options:common});
+  new Chart(document.getElementById('brentChart'), {type:'line',
+    data:{labels:["Dec 23", "Dec 24", "Dec 28", "Dec 29", "Dec 30"],datasets:[{data:[90.65, 90.8, 90.15, 89.37, 87.03],borderColor:line2,backgroundColor:'transparent',pointRadius:2.5,pointBackgroundColor:line2,tension:0}]},
+    options:common});
+  var cv = [43, 33, -24, -44];
+  new Chart(document.getElementById('cotdChart'), {type:'bar',
+    data:{labels:["Brent", "WTI", "Nvidia", "Bitcoin"],datasets:[{data:cv,backgroundColor:cv.map(function(v){return v>=0?up:down;})}]},
+    options:common});
+})();
+</script>
+</body>
+</html>
